@@ -77,7 +77,7 @@ export default function Page() {
           <div className="rounded-2xl border p-6">
             <h3 className="text-xl font-semibold mb-3">Watermarks and free credits</h3>
             <p className="text-muted-foreground mb-3">
-              ImageTools does not add a watermark to the returned image. It passes the processed PNG through from the upstream service; if that service includes a mark, this page does not remove it. Logged-in processing deducts one credit after a successful result. A new account receives two ImageTools credits, and a request made with no available credits is stopped with an insufficient-credits message. Guests do not spend ImageTools credits, but an upstream free-tier or service limit can still cause the request to fail.
+              ImageTools does not add or remove watermarks. If Remove.bg returns a watermarked PNG, that exact file is shown in the result preview and offered for download. Logged-in processing deducts one credit after a successful result. A new account receives two ImageTools credits, and a request made with no available credits is stopped with an insufficient-credits message. Guests do not spend ImageTools credits, but an upstream free-tier or service limit can still cause the request to fail.
             </p>
             <p className="text-muted-foreground">
               Need more credits for a product-image workflow? <a href="/pricing" className="text-primary underline underline-offset-4">View pricing and credit packages</a>.
