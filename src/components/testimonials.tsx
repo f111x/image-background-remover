@@ -5,17 +5,17 @@ export function UseCases() {
     {
       title: "Ecommerce product images",
       description:
-        "Remove distracting backgrounds from catalog photos before uploading them to your store or marketplace listings.",
+        "Remove a distracting background from a catalog photo, check the transparent edges, and download the PNG for your store listing.",
     },
     {
       title: "Marketplace listings",
       description:
-        "Create consistent, ready-to-publish product images across online marketplaces and sales channels.",
+        "Prepare transparent product cutouts for online marketplaces and sales channels, processing each photo separately.",
     },
     {
       title: "Brand and social assets",
       description:
-        "Prepare clean product cutouts for promotional graphics, social posts, and campaign materials.",
+        "Create transparent image cutouts for promotional graphics, social posts, and campaign materials.",
     },
   ]
 
@@ -27,8 +27,8 @@ export function UseCases() {
             Background removal for real workflows
           </h2>
           <p className="text-muted-foreground text-lg">
-            Use a transparent result to prepare product photos, marketplace listings,
-            and promotional assets without changing your prices or plans.
+            Process one image at a time, inspect the transparent result, and download a PNG
+            for product photos, marketplace listings, and promotional assets.
           </p>
         </div>
 

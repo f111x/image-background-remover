@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button"
 import { Upload, Wand2, Eraser, FileText, Sparkles, ShieldCheck, Zap } from "lucide-react"
 
 const tools = [
-  { name: "Background Remover", href: "/background-remover", icon: Upload, desc: "Remove image backgrounds and download transparent PNGs." },
+  { name: "Background Remover", href: "/background-remover", icon: Upload, desc: "Remove one image background, inspect the result, and download a transparent PNG." },
   { name: "Watermark Remover", href: "/tools/watermark-remover", icon: Eraser, desc: "Clean up watermarks, text, logos, and unwanted objects." },
   { name: "AI Image Editor", href: "/tools/ai-editor", icon: Wand2, desc: "Edit photos with natural-language AI prompts." },
   { name: "Image to PDF", href: "/tools/image-to-pdf", icon: FileText, desc: "Convert JPG, PNG, and WEBP images into PDF files." },
@@ -22,7 +22,6 @@ export function Hero() {
 
         <h1 className="text-5xl md:text-7xl font-bold mb-6 text-gradient">
           AI Image Tools
-          <span className="block bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">for Every Project</span>
         </h1>
 
         <p className="text-lg md:text-xl text-muted-foreground mb-8 max-w-3xl mx-auto">
