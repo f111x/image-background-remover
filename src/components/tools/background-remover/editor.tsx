@@ -72,7 +72,7 @@ export function BackgroundRemoverEditor() {
       return
     }
 
-    if (loading) {
+    if (loading || isProcessing) {
       return
     }
 
