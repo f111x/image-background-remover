@@ -108,6 +108,13 @@ export default function PricingPage() {
           <p className="text-xl text-gray-500 max-w-2xl mx-auto">
             {t("pricing_subtitle")}
           </p>
+          <a
+            href="/background-remover"
+            className="inline-flex items-center gap-2 mt-6 text-purple-600 hover:text-purple-700 font-medium"
+          >
+            Try the background remover
+            <ArrowRight className="w-4 h-4" />
+          </a>
         </div>
 
         {/* One-time Credit Packages */}

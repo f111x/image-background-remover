@@ -23,6 +23,10 @@ export function BackgroundRemoverEditor() {
   const { t } = useLanguage()
 
   useEffect(() => {
+    track("fun:visits")
+  }, [])
+
+  useEffect(() => {
     if (user) {
       fetch("/api/user/credits")
         .then((res) => res.ok ? res.json() : null)
@@ -84,6 +88,7 @@ export function BackgroundRemoverEditor() {
     }
 
     setIsProcessing(true)
+    track("fun:use")
     track("background_remover_generate")
     setError(null)
     setResultImage(null)
@@ -119,6 +124,7 @@ export function BackgroundRemoverEditor() {
       const blob = await response.blob()
       const resultUrl = URL.createObjectURL(blob)
       setResultImage(resultUrl)
+      track("fun:result")
       track("background_remover_success")
       
       const creditsRemaining = response.headers.get("X-Credits-Remaining")
@@ -300,14 +306,8 @@ export function BackgroundRemoverEditor() {
 
               {/* Watermark status */}
               {resultImage && (
-                <div className={`mt-3 text-center text-xs px-3 py-2 rounded-lg ${
-                  !user
-                    ? "bg-yellow-500/10 text-yellow-400"
-                    : isSubscriber
-                    ? "bg-green-500/10 text-green-400"
-                    : "bg-blue-500/10 text-blue-400"
-                }`}>
-                  {t(!user ? "watermark_free" : isSubscriber ? "watermark_paid" : "watermark_logged_in")}
+                <div className="mt-3 text-center text-xs px-3 py-2 rounded-lg bg-blue-500/10 text-blue-400">
+                  ImageTools does not add a watermark. The processed PNG is returned as received from the service.
                 </div>
               )}
             </Card>
