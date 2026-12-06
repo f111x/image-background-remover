@@ -4,6 +4,7 @@ import { Features } from "@/components/features"
 import { UseCases } from "@/components/testimonials"
 import { FAQ } from "@/components/faq"
 import type { Metadata } from "next"
+import { FunnelVisitTracker } from "@/components/analytics/funnel-visit-tracker"
 
 export const metadata: Metadata = {
   title: "ImageTools | AI Image Editing Online",
@@ -25,6 +26,7 @@ export default function Home() {
         description: "Free online AI image tools for background removal, watermark removal, AI image editing, and image to PDF conversion.",
         offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }
       }) }} />
+      <FunnelVisitTracker path="/" />
       <Hero />
       <Features />
       <UseCases />

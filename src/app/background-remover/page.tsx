@@ -3,6 +3,7 @@ import { Layout } from "@/components/layout"
 import { LandingPage } from "@/components/seo/landing-page"
 import { toolFaqSchema } from "@/components/seo/tool-content"
 import { BackgroundRemoverEditor } from "@/components/tools/background-remover/editor"
+import { FunnelVisitTracker } from "@/components/analytics/funnel-visit-tracker"
 
 const faqs = [
   { question: "Can I remove backgrounds online?", answer: "Yes. Upload a JPG, PNG, or WEBP image and use ImageTools to remove the background online." },
@@ -37,6 +38,8 @@ export default function Page() {
         useCases={["Product photos", "Logo assets", "Profile photos", "Marketing images"]}
         faqs={faqs}
       />
+
+      <FunnelVisitTracker path="/background-remover" />
 
       <BackgroundRemoverEditor />
 

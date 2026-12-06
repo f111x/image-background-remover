@@ -9,6 +9,7 @@ import { SignInDialog } from "./sign-in-dialog"
 import { useLanguage } from "@/lib/i18n"
 import { useSupabaseUser } from "@/hooks/use-supabase-user"
 import { track } from "@vercel/analytics"
+import { trackFunnelResult, trackFunnelUse } from "@/lib/analytics"
 
 export function BackgroundRemoverEditor() {
   const { user, loading } = useSupabaseUser()
@@ -21,10 +22,6 @@ export function BackgroundRemoverEditor() {
   const [credits, setCredits] = useState<number | null>(null)
   const [isSubscriber, setIsSubscriber] = useState(false)
   const { t } = useLanguage()
-
-  useEffect(() => {
-    track("fun:visits")
-  }, [])
 
   useEffect(() => {
     if (user) {
@@ -88,7 +85,7 @@ export function BackgroundRemoverEditor() {
     }
 
     setIsProcessing(true)
-    track("fun:use")
+    trackFunnelUse({ path: "/background-remover" })
     track("background_remover_generate")
     setError(null)
     setResultImage(null)
@@ -124,7 +121,7 @@ export function BackgroundRemoverEditor() {
       const blob = await response.blob()
       const resultUrl = URL.createObjectURL(blob)
       setResultImage(resultUrl)
-      track("fun:result")
+      trackFunnelResult({ path: "/background-remover" })
       track("background_remover_success")
       
       const creditsRemaining = response.headers.get("X-Credits-Remaining")
