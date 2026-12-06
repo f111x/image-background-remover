@@ -3,6 +3,7 @@ import "./globals.css"
 import { Providers } from "./providers"
 import { PayPalProvider } from "@/components/paypal/PayPalProvider"
 import { Analytics } from "@vercel/analytics/next"
+import { FunnelVisitTracker } from "@/components/analytics/funnel-visit-tracker"
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://imagetoolss.com"),
@@ -47,6 +48,7 @@ export default function RootLayout({
           </PayPalProvider>
         </Providers>
         <Analytics />
+        <FunnelVisitTracker />
       </body>
     </html>
   )
