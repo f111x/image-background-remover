@@ -1,13 +1,13 @@
 import { Layout } from "@/components/layout"
 import { Hero } from "@/components/hero"
 import { Features } from "@/components/features"
-import { Testimonials } from "@/components/testimonials"
+import { UseCases } from "@/components/testimonials"
 import { FAQ } from "@/components/faq"
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "Free AI Image Tools Online",
-  description: "Remove backgrounds, remove watermarks, edit photos with AI, and convert images to PDF online with ImageTools.",
+  title: "ImageTools | AI Image Editing Online",
+  description: "Remove image backgrounds, clean up photos, edit images with AI, and convert pictures to PDF online with ImageTools.",
   alternates: { canonical: "/" },
 }
 
@@ -27,7 +27,7 @@ export default function Home() {
       }) }} />
       <Hero />
       <Features />
-      <Testimonials />
+      <UseCases />
       <FAQ />
     </Layout>
   )

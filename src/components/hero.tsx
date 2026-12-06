@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button"
 import { Upload, Wand2, Eraser, FileText, Sparkles, ShieldCheck, Zap } from "lucide-react"
 
 const tools = [
-  { name: "Background Remover", href: "/tools/background-remover", icon: Upload, desc: "Remove image backgrounds and download transparent PNGs." },
+  { name: "Background Remover", href: "/background-remover", icon: Upload, desc: "Remove image backgrounds and download transparent PNGs." },
   { name: "Watermark Remover", href: "/tools/watermark-remover", icon: Eraser, desc: "Clean up watermarks, text, logos, and unwanted objects." },
   { name: "AI Image Editor", href: "/tools/ai-editor", icon: Wand2, desc: "Edit photos with natural-language AI prompts." },
   { name: "Image to PDF", href: "/tools/image-to-pdf", icon: FileText, desc: "Convert JPG, PNG, and WEBP images into PDF files." },
@@ -17,12 +17,12 @@ export function Hero() {
       <div className="container mx-auto max-w-6xl text-center relative z-10">
         <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium mb-6">
           <Sparkles className="w-4 h-4" />
-          Free AI Image Tools Online
+          Built for creators and commerce teams
         </div>
 
         <h1 className="text-5xl md:text-7xl font-bold mb-6 text-gradient">
-          Free AI Image Tools
-          <span className="block bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">Online</span>
+          AI Image Tools
+          <span className="block bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">for Every Project</span>
         </h1>
 
         <p className="text-lg md:text-xl text-muted-foreground mb-8 max-w-3xl mx-auto">
@@ -30,7 +30,7 @@ export function Hero() {
         </p>
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
-          <Link href="/tools/background-remover">
+          <Link href="/background-remover">
             <Button size="lg" className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white px-8 shadow-lg hover:shadow-xl transition-all duration-300">
               <Upload className="w-5 h-5 mr-2" />
               Start with Background Remover
