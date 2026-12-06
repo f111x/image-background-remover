@@ -9,6 +9,7 @@ import { SignInDialog } from "./sign-in-dialog"
 import { useLanguage } from "@/lib/i18n"
 import { useSupabaseUser } from "@/hooks/use-supabase-user"
 import { track } from "@vercel/analytics"
+import { trackFunnelResult, trackFunnelUse } from "@/lib/analytics"
 
 export function BackgroundRemoverEditor() {
   const { user, loading } = useSupabaseUser()
@@ -75,6 +76,16 @@ export function BackgroundRemoverEditor() {
       return
     }
 
+    if (!file.type.match(/^image\/(jpeg|png|webp)$/)) {
+      setError(t("error_invalid_type"))
+      return
+    }
+
+    if (file.size > 10 * 1024 * 1024) {
+      setError(t("error_file_too_large"))
+      return
+    }
+
     // Allow guest users to try the tool (they will see a watermark notice)
     // For now, we show sign-in dialog for guests but still allow them to proceed
     if (!user) {
@@ -91,6 +102,8 @@ export function BackgroundRemoverEditor() {
     try {
       const formData = new FormData()
       formData.append("image_file", file)
+
+      trackFunnelUse()
 
       const response = await fetch("/api/remove-bg", {
         method: "POST",
@@ -120,6 +133,7 @@ export function BackgroundRemoverEditor() {
       const resultUrl = URL.createObjectURL(blob)
       setResultImage(resultUrl)
       track("background_remover_success")
+      trackFunnelResult()
       
       const creditsRemaining = response.headers.get("X-Credits-Remaining")
       if (creditsRemaining) {
