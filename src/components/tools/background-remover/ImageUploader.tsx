@@ -3,16 +3,16 @@
 import { useState, useCallback, useRef } from 'react'
 import { usePathname } from 'next/navigation'
 import Image from 'next/image'
-import { trackToolExport, trackToolResult, trackToolUse } from '@/lib/analytics'
+import { trackFunEvent, trackToolExport } from '@/lib/analytics'
 
 interface ProcessingResult {
   originalUrl: string
   resultUrl: string
 }
 
-export default function ImageUploader() {
+export default function ImageUploader({ page: pageProp }: { page?: 'home' | 'background-remover' }) {
   const pathname = usePathname()
-  const isHome = pathname === '/'
+  const page = pageProp ?? (pathname === '/' ? 'home' : pathname === '/background-remover' ? 'background-remover' : null)
   const [file, setFile] = useState<File | null>(null)
   const [preview, setPreview] = useState<string | null>(null)
   const [result, setResult] = useState<ProcessingResult | null>(null)
@@ -57,8 +57,8 @@ export default function ImageUploader() {
     setLoading(true)
     setError(null)
 
-    if (isHome) {
-      trackToolUse('background-remover')
+    if (page) {
+      trackFunEvent('fun:use', { page, tool: 'background-remover' })
     }
     
     try {
@@ -76,7 +76,16 @@ export default function ImageUploader() {
         throw new Error(errorData.error || 'Failed to process image')
       }
       
+      const contentType = response.headers.get('content-type')?.toLowerCase() || ''
+      if (!contentType.startsWith('image/')) {
+        throw new Error('Failed to process image')
+      }
+
       const blob = await response.blob()
+      if (blob.size === 0) {
+        throw new Error('Failed to process image')
+      }
+
       const resultUrl = URL.createObjectURL(blob)
       
       setResult({
@@ -84,8 +93,12 @@ export default function ImageUploader() {
         resultUrl,
       })
 
-      if (isHome) {
-        trackToolResult('background-remover')
+      if (page) {
+        trackFunEvent('fun:result', {
+          page,
+          tool: 'background-remover',
+          status: response.headers.get('X-Is-Guest') === 'true' ? 'watermarked' : 'ready',
+        })
       }
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to process image')
@@ -96,8 +109,8 @@ export default function ImageUploader() {
 
   const downloadResult = () => {
     if (!result) return
-    if (isHome) {
-      trackToolExport('background-remover')
+    if (page) {
+      trackToolExport('background-remover', { page })
     }
     const link = document.createElement('a')
     link.href = result.resultUrl

@@ -2,7 +2,6 @@
 
 import type React from "react"
 import { useState, useEffect } from "react"
-import { usePathname } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import { Upload, ImageIcon, Download, Loader2, Coins, LogIn } from "lucide-react"
@@ -10,11 +9,11 @@ import { SignInDialog } from "./sign-in-dialog"
 import { useLanguage } from "@/lib/i18n"
 import { useSupabaseUser } from "@/hooks/use-supabase-user"
 import { track } from "@vercel/analytics"
-import { trackToolExport, trackToolResult, trackToolUse } from "@/lib/analytics"
+import { trackFunEvent, trackToolExport } from "@/lib/analytics"
 
-export function BackgroundRemoverEditor() {
-  const pathname = usePathname()
-  const isHome = pathname === "/"
+type BackgroundRemoverPage = "home" | "background-remover"
+
+export function BackgroundRemoverEditor({ page }: { page: BackgroundRemoverPage }) {
   const { user, loading } = useSupabaseUser()
   const [showSignIn, setShowSignIn] = useState(false)
   const [uploadedImage, setUploadedImage] = useState<string | null>(null)
@@ -89,9 +88,7 @@ export function BackgroundRemoverEditor() {
 
     setIsProcessing(true)
     track("background_remover_generate")
-    if (isHome) {
-      trackToolUse("background-remover")
-    }
+    trackFunEvent("fun:use", { page, tool: "background-remover" })
     setError(null)
     setResultImage(null)
 
@@ -123,13 +120,24 @@ export function BackgroundRemoverEditor() {
         throw new Error(errorMsg)
       }
 
+      const contentType = response.headers.get("content-type")?.toLowerCase() || ""
+      if (!contentType.startsWith("image/")) {
+        throw new Error(t("error_processing"))
+      }
+
       const blob = await response.blob()
+      if (blob.size === 0) {
+        throw new Error(t("error_processing"))
+      }
+
       const resultUrl = URL.createObjectURL(blob)
       setResultImage(resultUrl)
       track("background_remover_success")
-      if (isHome) {
-        trackToolResult("background-remover")
-      }
+      trackFunEvent("fun:result", {
+        page,
+        tool: "background-remover",
+        status: response.headers.get("X-Is-Guest") === "true" ? "watermarked" : "ready",
+      })
       
       const creditsRemaining = response.headers.get("X-Credits-Remaining")
       if (creditsRemaining) {
@@ -151,9 +159,7 @@ export function BackgroundRemoverEditor() {
   const handleDownload = () => {
     if (!resultImage) return
     track("background_remover_download")
-    if (isHome) {
-      trackToolExport("background-remover")
-    }
+    trackToolExport("background-remover", { page })
     const link = document.createElement("a")
     link.href = resultImage
     link.download = `background-removed-${Date.now()}.png`
