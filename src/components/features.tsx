@@ -1,8 +1,7 @@
 "use client"
 
-import { useEffect } from "react"
-import { track } from "@vercel/analytics"
 import { Card } from "@/components/ui/card"
+import { FunnelTracker } from "@/components/analytics/funnel-tracker"
 import { Shield, Zap, Globe, ImageIcon } from "lucide-react"
 import { useLanguage } from "@/lib/i18n"
 
@@ -30,11 +29,7 @@ const features = [
 ]
 
 export function FunnelVisit({ page }: { page: string }) {
-  useEffect(() => {
-    track("fun:visits", { page })
-  }, [page])
-
-  return null
+  return <FunnelTracker page={page} />
 }
 
 export function Features() {
