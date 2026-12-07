@@ -9,56 +9,31 @@ import { PayPalCheckout } from "@/components/paypal/PayPalButtons"
 import { SubscriptionPayPal } from "@/components/paypal/SubscriptionPayPal"
 import { useSupabaseUser } from "@/hooks/use-supabase-user"
 
-const creditPackages = [
+const plans = [
   {
-    name: "Starter",
-    price: "1",
-    credits: 10,
+    billing: "Free",
+    name: "Free",
+    price: "$0",
+    period: "",
+    credits: 2,
     features: [
-      "10 one-time credits",
-      "Try background removal and AI cleanup",
-      "No subscription required",
-      "Good for first-time users",
-      "Email support",
+      "2 free credits for logged-in users",
+      "1 image uses 1 credit",
+      "Processing stops when credits run out",
+      "Log in or purchase more credits to continue",
+      "Visitors can try one image without registering",
     ],
     popular: false,
+    action: "Log in to use free credits",
   },
   {
-    name: "Value",
-    price: "5",
-    credits: 60,
-    features: [
-      "60 one-time credits",
-      "Best for occasional image editing",
-      "Background remover, watermark remover, AI editor",
-      "No watermark for logged-in processing",
-      "Credits never expire",
-    ],
-    popular: true,
-  },
-  {
-    name: "Pro Credits",
-    price: "10",
-    credits: 150,
-    features: [
-      "150 one-time credits",
-      "Lower cost per image",
-      "Great for ecommerce product photos",
-      "Priority support",
-      "Credits never expire",
-      "Bulk workflow friendly",
-    ],
-    popular: false,
-  },
-]
-
-const monthlyPlans = [
-  {
-    name: "Basic",
-    price: "5",
+    billing: "Monthly",
+    name: "Basic Monthly",
+    price: "$5",
+    period: "/month",
     credits: 75,
     features: [
-      "75 credits/month",
+      "75 credits per month",
       "Credits refresh monthly",
       "Unused credits roll over",
       "High quality downloads",
@@ -66,33 +41,65 @@ const monthlyPlans = [
       "Email support",
     ],
     popular: false,
+    action: "Subscribe monthly",
   },
   {
-    name: "Pro",
-    price: "15",
+    billing: "Monthly",
+    name: "Pro Monthly",
+    price: "$15",
+    period: "/month",
     credits: 300,
     features: [
-      "300 credits/month",
+      "300 credits per month",
       "Credits refresh monthly",
       "Unused credits roll over",
       "Priority processing",
       "Highest quality downloads",
-      "No watermark",
       "Best for ecommerce sellers and creators",
     ],
     popular: true,
+    action: "Subscribe monthly",
+  },
+  {
+    billing: "Annual",
+    name: "Basic Annual",
+    price: "$48",
+    period: "/year",
+    credits: 900,
+    features: [
+      "900 credits per year",
+      "Save 20% compared with monthly",
+      "Unused credits roll over",
+      "High quality downloads",
+      "No watermark for logged-in processing",
+      "Email support",
+    ],
+    popular: false,
+    action: "Subscribe annually",
+  },
+  {
+    billing: "Annual",
+    name: "Pro Annual",
+    price: "$144",
+    period: "/year",
+    credits: 3600,
+    features: [
+      "3,600 credits per year",
+      "Save 20% compared with monthly",
+      "Unused credits roll over",
+      "Priority processing",
+      "Highest quality downloads",
+      "Best for ecommerce sellers and creators",
+    ],
+    popular: true,
+    action: "Subscribe annually",
   },
 ]
 
 export default function PricingPage() {
   const { t } = useLanguage()
   const { user } = useSupabaseUser()
-  const [purchasing, setPurchasing] = useState<string | null>(null)
-
-  const handlePurchaseSuccess = (credits: number, packageName: string) => {
-    setPurchasing(null)
-    window.location.href = "/profile?purchase=success&credits=" + credits
-  }
+  const [subscribing, setSubscribing] = useState<string | null>(null)
 
   return (
     <Layout>
@@ -112,49 +119,40 @@ export default function PricingPage() {
         <div className="mb-20 px-6">
           <div className="flex items-center justify-center gap-3 mb-8">
             <CreditCard className="w-5 h-5 text-gray-400" />
-            <h2 className="text-2xl font-bold">{t("credit_packages")}</h2>
+            <h2 className="text-2xl font-bold">Free, Monthly, and Annual Plans</h2>
           </div>
-          <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
-            {creditPackages.map((pkg) => (
-              <div key={pkg.name} className={`relative bg-white rounded-2xl p-8 shadow-md border transition-all hover:shadow-lg ${pkg.popular ? "border-purple-500 shadow-purple-500/10" : "border-gray-200 hover:border-purple-300"}`}>
-                {pkg.popular && <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-gradient-to-r from-purple-600 to-pink-600 text-white text-sm font-semibold px-4 py-1 rounded-full shadow-lg">{t("most_popular")}</div>}
-                <div className="text-center mb-6"><h3 className="text-xl font-bold mb-1">{pkg.name}</h3></div>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+            {plans.map((plan) => (
+              <div key={`${plan.billing}-${plan.name}`} className={`relative bg-white rounded-2xl p-8 shadow-md border transition-all hover:shadow-lg ${plan.popular ? "border-purple-500 shadow-purple-500/10" : "border-gray-200 hover:border-purple-300"}`}>
+                {plan.popular && <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-gradient-to-r from-purple-600 to-pink-600 text-white text-sm font-semibold px-4 py-1 rounded-full shadow-lg">{t("most_popular")}</div>}
                 <div className="text-center mb-6">
-                  <span className="text-5xl font-bold">${pkg.price}</span>
-                  <div className="mt-2"><span className="inline-flex items-center gap-1 px-3 py-1 bg-yellow-100 text-yellow-600 text-sm rounded-full"><Zap className="w-3 h-3" />{pkg.credits} credits</span></div>
-                  <p className="text-xs text-gray-400 mt-2">${(parseFloat(pkg.price) / pkg.credits).toFixed(3)} per credit</p>
+                  <p className="text-xs font-semibold uppercase tracking-wider text-purple-600 mb-2">{plan.billing}</p>
+                  <h3 className="text-xl font-bold mb-1">{plan.name}</h3>
+                </div>
+                <div className="text-center mb-6">
+                  <span className="text-5xl font-bold">{plan.price}</span><span className="text-gray-400">{plan.period}</span>
+                  <div className="mt-2"><span className="inline-flex items-center gap-1 px-3 py-1 bg-green-100 text-green-600 text-sm rounded-full"><Zap className="w-3 h-3" />{plan.credits.toLocaleString()} {plan.billing === "Free" ? "free credits" : plan.billing === "Monthly" ? "credits/month" : "credits/year"}</span></div>
+                  {plan.billing === "Annual" && <p className="text-xs font-semibold text-green-600 mt-2">Save 20% compared with monthly</p>}
+                  {plan.billing === "Monthly" && <p className="text-xs text-gray-400 mt-2">Auto-renews monthly</p>}
                 </div>
                 <ul className="space-y-3 mb-8">
-                  {pkg.features.map((feature) => <li key={feature} className="flex items-start gap-2 text-sm"><Check className="w-4 h-4 text-green-500 flex-shrink-0 mt-0.5" /><span className="text-gray-600">{feature}</span></li>)}
+                  {plan.features.map((feature) => <li key={feature} className="flex items-start gap-2 text-sm"><Check className="w-4 h-4 text-green-500 flex-shrink-0 mt-0.5" /><span className="text-gray-600">{feature}</span></li>)}
                 </ul>
-                {!user ? (
-                  <a href="/login" className="w-full py-3 rounded-xl font-semibold transition-all flex items-center justify-center gap-2 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white shadow-lg">{t("login_to_purchase")}</a>
-                ) : purchasing === pkg.name ? (
-                  <div className="space-y-3">
-                    <PayPalCheckout packageName={pkg.name} price={pkg.price} credits={pkg.credits} onSuccess={(credits) => handlePurchaseSuccess(credits, pkg.name)} />
-                    <button onClick={() => setPurchasing(null)} className="w-full py-2 text-sm text-gray-500 hover:text-gray-700 transition-colors">{t("cancel")}</button>
-                  </div>
+                {plan.billing === "Free" ? (
+                  <a href="/login" className="w-full py-3 rounded-xl font-semibold transition-all flex items-center justify-center gap-2 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white shadow-lg">{plan.action}</a>
+                ) : !user ? (
+                  <a href="/login" className="w-full py-3 rounded-xl font-semibold transition-all flex items-center justify-center gap-2 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white shadow-lg">{t("login_to_subscribe")}</a>
+                ) : subscribing === plan.name ? (
+                  <SubscriptionPayPal planName={plan.name} credits={plan.credits} price={plan.price.replace("$", "").replace("/month", "").replace("/year", "")} />
                 ) : (
-                  <button onClick={() => setPurchasing(pkg.name)} className={`w-full py-3 rounded-xl font-semibold transition-all flex items-center justify-center gap-2 ${pkg.popular ? "bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white shadow-lg" : "bg-gray-100 hover:bg-gray-200 text-gray-900"}`}><CreditCard className="w-4 h-4" />{t("buy_now")}</button>
+                  <button onClick={() => setSubscribing(plan.name)} className={`w-full py-3 rounded-xl font-semibold transition-all flex items-center justify-center gap-2 ${plan.popular ? "bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white shadow-lg" : "bg-gray-100 hover:bg-gray-200 text-gray-900"}`}><RefreshCw className="w-4 h-4" />{plan.action}</button>
                 )}
               </div>
             ))}
           </div>
-        </div>
-
-        <div className="mb-20 px-6">
-          <div className="flex items-center justify-center gap-3 mb-8"><RefreshCw className="w-5 h-5 text-gray-400" /><h2 className="text-2xl font-bold">{t("monthly_subscription")}</h2></div>
-          <div className="grid md:grid-cols-2 gap-6 max-w-3xl mx-auto">
-            {monthlyPlans.map((plan) => (
-              <div key={plan.name} className={`relative bg-white rounded-2xl p-8 shadow-md border transition-all hover:shadow-lg ${plan.popular ? "border-purple-500 shadow-purple-500/10" : "border-gray-200 hover:border-purple-300"}`}>
-                {plan.popular && <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-gradient-to-r from-purple-600 to-pink-600 text-white text-sm font-semibold px-4 py-1 rounded-full shadow-lg">{t("most_popular")}</div>}
-                <div className="text-center mb-6"><h3 className="text-xl font-bold mb-1">{plan.name}</h3></div>
-                <div className="text-center mb-6"><span className="text-5xl font-bold">${plan.price}</span><span className="text-gray-400">/month</span><div className="mt-2"><span className="inline-flex items-center gap-1 px-3 py-1 bg-green-100 text-green-600 text-sm rounded-full"><RefreshCw className="w-3 h-3" />{plan.credits}/month</span></div><p className="text-xs text-gray-400 mt-2">Auto-renews monthly</p></div>
-                <ul className="space-y-3 mb-8">{plan.features.map((feature) => <li key={feature} className="flex items-start gap-2 text-sm"><Check className="w-4 h-4 text-green-500 flex-shrink-0 mt-0.5" /><span className="text-gray-600">{feature}</span></li>)}</ul>
-                {!user ? <a href="/login" className="w-full py-3 rounded-xl font-semibold transition-all flex items-center justify-center gap-2 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white shadow-lg">{t("login_to_subscribe")}</a> : <SubscriptionPayPal planName={plan.name} credits={plan.credits} price={plan.price} />}
-              </div>
-            ))}
-          </div>
+          <p className="text-sm text-gray-500 text-center max-w-3xl mx-auto mt-8">
+            Visitors can try one image without registering. The 2 free credits are available to logged-in users; each image uses 1 credit. When both credits are used, processing stops and you will be asked to log in or purchase more credits.
+          </p>
         </div>
 
         <div className="mb-16 px-6">
@@ -166,7 +164,7 @@ export default function PricingPage() {
 
         <div className="text-center bg-gradient-to-r from-purple-50 to-pink-50 rounded-2xl p-12 max-w-3xl mx-6 mb-8 border border-purple-100">
           <h2 className="text-2xl font-bold mb-4">{t("get_started_free")}</h2>
-          <p className="text-gray-500 mb-6">{t("free_credits_on_signup")}</p>
+          <p className="text-gray-500 mb-6">Log in to receive 2 free credits. Each image uses 1 credit, and processing stops when your credits run out.</p>
           <a href="/login" className="inline-flex items-center gap-2 bg-gradient-to-r from-purple-600 to-pink-600 text-white px-8 py-4 rounded-xl font-semibold hover:from-purple-700 hover:to-pink-700 transition-all shadow-lg">{t("get_started_free")}<ArrowRight className="w-4 h-4" /></a>
         </div>
       </div>
