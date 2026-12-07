@@ -1,5 +1,7 @@
 "use client"
 
+import { useEffect } from "react"
+import { track } from "@vercel/analytics"
 import { Card } from "@/components/ui/card"
 import { Shield, Zap, Globe, ImageIcon } from "lucide-react"
 import { useLanguage } from "@/lib/i18n"
@@ -26,6 +28,14 @@ const features = [
     descKey: "feat_ai_desc",
   },
 ]
+
+export function FunnelVisit({ page }: { page: string }) {
+  useEffect(() => {
+    track("fun:visits", { page })
+  }, [page])
+
+  return null
+}
 
 export function Features() {
   const { t } = useLanguage()
