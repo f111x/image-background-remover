@@ -127,7 +127,7 @@ export function AIEditor() {
     setError(null)
 
     if (isHome && mainImageFile) {
-      trackToolUse("ai-editor")
+      trackToolUse("ai-editor", { page: isHome ? "home" : pathname })
     }
 
     try {
@@ -172,7 +172,7 @@ export function AIEditor() {
       ])
 
       if (isHome && mainImageFile) {
-        trackToolResult("ai-editor")
+        trackToolResult("ai-editor", { page: isHome ? "home" : pathname })
       }
 
       // Update credits
@@ -197,7 +197,7 @@ export function AIEditor() {
 
   const handleDownload = async (imageUrl: string, filename?: string) => {
     if (isHome) {
-      trackToolExport("ai-editor")
+      trackToolExport("ai-editor", { page: isHome ? "home" : pathname })
     }
     try {
       const response = await fetch(imageUrl)

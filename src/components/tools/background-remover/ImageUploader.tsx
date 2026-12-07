@@ -3,7 +3,7 @@
 import { useState, useCallback, useRef } from 'react'
 import { usePathname } from 'next/navigation'
 import Image from 'next/image'
-import { trackFunEvent, trackToolExport } from '@/lib/analytics'
+import { trackToolExport, trackToolResult, trackToolUse } from '@/lib/analytics'
 
 interface ProcessingResult {
   originalUrl: string
@@ -58,7 +58,7 @@ export default function ImageUploader({ page: pageProp }: { page?: 'home' | 'bac
     setError(null)
 
     if (page) {
-      trackFunEvent('fun:use', { page, tool: 'background-remover' })
+      trackToolUse('background-remover', { page })
     }
     
     try {
@@ -94,9 +94,8 @@ export default function ImageUploader({ page: pageProp }: { page?: 'home' | 'bac
       })
 
       if (page) {
-        trackFunEvent('fun:result', {
+        trackToolResult('background-remover', {
           page,
-          tool: 'background-remover',
           status: response.headers.get('X-Is-Guest') === 'true' ? 'watermarked' : 'ready',
         })
       }
