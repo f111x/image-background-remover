@@ -9,9 +9,9 @@ import type { Metadata } from "next"
 
 export const metadata: Metadata = {
   title: {
-    absolute: "imagetoolss.com — Practical Online Image Editing Tools",
+    absolute: "Remove Image Background Online — ImageTools",
   },
-  description: "Remove image backgrounds, clean up photos, edit images, and convert images to PDF online. Visitors can try once without registering; signed-in users get 2 free credits, with 1 credit used per image.",
+  description: "Remove image background online with a fast, easy AI tool. Create transparent product photos, portraits, and logos, then try once without registering.",
   alternates: { canonical: "/" },
 }
 
@@ -26,7 +26,7 @@ export default function Home() {
         applicationCategory: "MultimediaApplication",
         operatingSystem: "Web",
         url: "https://imagetoolss.com",
-        description: "Online image editing tools for background removal, photo cleanup, and image-to-PDF conversion.",
+        description: "Remove image background online with a fast, easy AI tool for product photos, portraits, and logos.",
         offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }
       }) }} />
       <Hero />
