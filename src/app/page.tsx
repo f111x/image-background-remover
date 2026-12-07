@@ -6,8 +6,10 @@ import { FAQ } from "@/components/faq"
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "Free AI Image Tools Online",
-  description: "Remove backgrounds, remove watermarks, edit photos with AI, and convert images to PDF online with ImageTools.",
+  title: {
+    absolute: "Free AI Image Tools: Background, Watermark, PDF",
+  },
+  description: "Remove backgrounds and watermarks, edit photos with AI and convert images to PDF online. 2 free credits, no design skills needed.",
   alternates: { canonical: "/" },
 }
 
