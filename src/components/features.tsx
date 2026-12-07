@@ -1,6 +1,7 @@
 "use client"
 
 import { Card } from "@/components/ui/card"
+import { FunnelTracker } from "@/components/analytics/funnel-tracker"
 import { Shield, Zap, Globe, ImageIcon } from "lucide-react"
 import { useLanguage } from "@/lib/i18n"
 
@@ -26,6 +27,10 @@ const features = [
     descKey: "feat_ai_desc",
   },
 ]
+
+export function FunnelVisit({ page }: { page: string }) {
+  return <FunnelTracker page={page} />
+}
 
 export function Features() {
   const { t } = useLanguage()
