@@ -21,12 +21,12 @@ export function Hero() {
         </div>
 
         <h1 className="text-5xl md:text-7xl font-bold mb-6 text-gradient">
-          Free AI Image Tools
-          <span className="block bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">Online</span>
+          Create Better Images
+          <span className="block bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">in Seconds</span>
         </h1>
 
         <p className="text-lg md:text-xl text-muted-foreground mb-8 max-w-3xl mx-auto">
-          Remove backgrounds, clean up images, edit photos with AI, and convert images to PDF in seconds. Built for ecommerce sellers, creators, designers, and everyday productivity.
+          Clean up photos, make AI-powered edits, and export polished results with simple tools built for ecommerce sellers, creators, and everyday productivity.
         </p>
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
