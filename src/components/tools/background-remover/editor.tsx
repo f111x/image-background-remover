@@ -88,7 +88,6 @@ export function BackgroundRemoverEditor({ page }: { page: BackgroundRemoverPage 
 
     setIsProcessing(true)
     track("background_remover_generate")
-    trackFunEvent("fun:use", { page, tool: "background-remover" })
     setError(null)
     setResultImage(null)
 
@@ -96,6 +95,7 @@ export function BackgroundRemoverEditor({ page }: { page: BackgroundRemoverPage 
       const formData = new FormData()
       formData.append("image_file", file)
 
+      trackFunEvent("fun:use", { page, tool: "background-remover" })
       const response = await fetch("/api/remove-bg", {
         method: "POST",
         body: formData,
