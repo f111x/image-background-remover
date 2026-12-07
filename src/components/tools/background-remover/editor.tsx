@@ -190,11 +190,11 @@ export function BackgroundRemoverEditor() {
                   : "bg-red-500/20 text-red-400"
               }`}>
                 <Coins className="w-4 h-4" />
-                <span>{credits} credits available</span>
+                <span>{credits} credits available · When your credits run out, purchase credits or subscribe to continue.</span>
               </div>
             ) : !loading && !user ? (
               <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-purple-500/20 text-purple-300 text-sm">
-                <span>👋 Guest Mode — No login required to try · <button onClick={() => setShowSignIn(true)} className="underline hover:text-purple-200">{t("login")} to use credits</button></span>
+                <span>👋 Try without signing up. Create a free account to get 2 credits. When your free credits run out, purchase credits or subscribe to continue. · <button onClick={() => setShowSignIn(true)} className="underline hover:text-purple-200">{t("login")} to use credits</button></span>
               </div>
             ) : null}
           </div>

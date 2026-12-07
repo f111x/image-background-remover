@@ -120,6 +120,9 @@ export function SignInDialog({ isOpen, onClose }: SignInDialogProps) {
               <p className="text-gray-600 dark:text-gray-400">
                 {t("choose_sign_in")}
               </p>
+              <p className="text-sm text-gray-500 dark:text-gray-400 mt-3">
+                Try without signing up. Create a free account to get 2 credits. When your free credits run out, purchase credits or subscribe to continue.
+              </p>
             </div>
 
             <div className="space-y-4">

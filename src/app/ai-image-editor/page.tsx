@@ -17,6 +17,9 @@ export default function Page() {
     <Layout>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(toolFaqSchema(faqs)) }} />
       <LandingPage title='AI Image Editor Online' description='Edit images with AI prompts. Upload a photo, describe the change, and generate results.' ctaHref='/tools/ai-editor' ctaLabel='Open AI Editor' steps={['Upload an image', 'Describe your edit', 'Generate and download']} benefits={['Edit with natural-language prompts', 'Change backgrounds and styles', 'Improve product and social photos', 'No professional software required']} useCases={['AI photo editing', 'Product photo enhancement', 'Social media creatives', 'Creative transformations']} faqs={faqs} />
+      <section className="container mx-auto max-w-6xl px-4 pb-16 text-center text-sm text-muted-foreground">
+        Try without signing up. Create a free account to get 2 credits. When your free credits run out, purchase credits or subscribe to continue.
+      </section>
     </Layout>
   )
 }

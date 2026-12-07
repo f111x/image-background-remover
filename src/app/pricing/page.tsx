@@ -62,13 +62,13 @@ export default function PricingPage() {
               <div className="text-center mb-6">
                 <span className="text-5xl font-bold">$0</span>
                 <div className="mt-3 px-3 py-2 bg-yellow-100 text-yellow-700 text-sm rounded-lg">
-                  {t("free_credits_on_signup")}
+                  2 credits after you create a free account
                 </div>
               </div>
 
               <ul className="space-y-3 mb-8">
                 {[
-                  t("free_credits_on_signup"),
+                  "2 credits after you create a free account",
                   "No credit card required",
                   "Try background removal and AI editing",
                 ].map((feature) => (
@@ -78,6 +78,10 @@ export default function PricingPage() {
                   </li>
                 ))}
               </ul>
+
+              <p className="text-sm text-gray-600 text-center mb-6">
+                Try without signing up. Create a free account to get 2 credits. When your free credits run out, purchase credits or subscribe to continue.
+              </p>
 
               <a
                 href="/login"
@@ -243,7 +247,7 @@ export default function PricingPage() {
         <div className="text-center bg-gradient-to-r from-purple-50 to-pink-50 rounded-2xl p-12 max-w-3xl mx-6 mb-8 border border-purple-100">
           <h2 className="text-2xl font-bold mb-4">{t("get_started_free")}</h2>
           <p className="text-gray-500 mb-6">
-            {t("free_credits_on_signup")}
+            Try without signing up. Create a free account to get 2 credits. When your free credits run out, purchase credits or subscribe to continue.
           </p>
           <a
             href="/login"

@@ -17,6 +17,9 @@ export default function Page() {
     <Layout>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(toolFaqSchema(faqs)) }} />
       <LandingPage title='Background Remover Online' description='Use AI to remove backgrounds from product photos, logos, portraits, and social media images.' ctaHref='/tools/background-remover' ctaLabel='Upload Image' steps={['Upload your image', 'Let AI remove the background', 'Download your result']} benefits={['Automatic background removal', 'Transparent PNG output', 'Works for ecommerce, logos, portraits, and social images', 'Fast online workflow']} useCases={['Product photos', 'Logo assets', 'Profile photos', 'Marketing images']} faqs={faqs} />
+      <section className="container mx-auto max-w-6xl px-4 pb-16 text-center text-sm text-muted-foreground">
+        Try without signing up. Create a free account to get 2 credits. When your free credits run out, purchase credits or subscribe to continue.
+      </section>
     </Layout>
   )
 }
