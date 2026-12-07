@@ -1,7 +1,9 @@
 'use client'
 
 import { useState, useCallback, useRef } from 'react'
+import { usePathname } from 'next/navigation'
 import Image from 'next/image'
+import { trackToolExport, trackToolResult, trackToolUse } from '@/lib/analytics'
 
 interface ProcessingResult {
   originalUrl: string
@@ -9,6 +11,8 @@ interface ProcessingResult {
 }
 
 export default function ImageUploader() {
+  const pathname = usePathname()
+  const isHome = pathname === '/'
   const [file, setFile] = useState<File | null>(null)
   const [preview, setPreview] = useState<string | null>(null)
   const [result, setResult] = useState<ProcessingResult | null>(null)
@@ -52,6 +56,10 @@ export default function ImageUploader() {
     
     setLoading(true)
     setError(null)
+
+    if (isHome) {
+      trackToolUse('background-remover')
+    }
     
     try {
       const formData = new FormData()
@@ -75,6 +83,10 @@ export default function ImageUploader() {
         originalUrl: preview!,
         resultUrl,
       })
+
+      if (isHome) {
+        trackToolResult('background-remover')
+      }
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to process image')
     } finally {
@@ -84,6 +96,9 @@ export default function ImageUploader() {
 
   const downloadResult = () => {
     if (!result) return
+    if (isHome) {
+      trackToolExport('background-remover')
+    }
     const link = document.createElement('a')
     link.href = result.resultUrl
     link.download = `background-removed-${Date.now()}.png`

@@ -2,12 +2,14 @@
 
 import type React from "react"
 import { useState, useEffect } from "react"
+import { usePathname } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import { Upload, ImageIcon, Download, Loader2, Coins, LogIn, X, Plus, Sparkles } from "lucide-react"
 import { SignInDialog } from "@/components/sign-in-dialog"
 import { useLanguage } from "@/lib/i18n"
 import { useSupabaseUser } from "@/hooks/use-supabase-user"
+import { trackToolExport, trackToolResult, trackToolUse } from "@/lib/analytics"
 
 interface GeneratedImage {
   url: string
@@ -16,6 +18,8 @@ interface GeneratedImage {
 }
 
 export function AIEditor() {
+  const pathname = usePathname()
+  const isHome = pathname === "/"
   const { user, loading } = useSupabaseUser()
   const [showSignIn, setShowSignIn] = useState(false)
   const [mainImage, setMainImage] = useState<string | null>(null)
@@ -122,6 +126,10 @@ export function AIEditor() {
     setIsGenerating(true)
     setError(null)
 
+    if (isHome && mainImageFile) {
+      trackToolUse("ai-editor")
+    }
+
     try {
       const response = await fetch("/api/generate", {
         method: "POST",
@@ -153,11 +161,19 @@ export function AIEditor() {
         throw new Error(data.error || t("error_processing"))
       }
 
+      if (!data.imageUrl) {
+        throw new Error(t("error_processing"))
+      }
+
       // Add generated image to gallery
       setGeneratedImages([
         { url: data.imageUrl, prompt: prompt.trim(), timestamp: Date.now() },
         ...generatedImages
       ])
+
+      if (isHome && mainImageFile) {
+        trackToolResult("ai-editor")
+      }
 
       // Update credits
       if (data.creditsRemaining) {
@@ -180,6 +196,9 @@ export function AIEditor() {
   }
 
   const handleDownload = async (imageUrl: string, filename?: string) => {
+    if (isHome) {
+      trackToolExport("ai-editor")
+    }
     try {
       const response = await fetch(imageUrl)
       const blob = await response.blob()
