@@ -36,6 +36,9 @@ export function SignInDialog({ isOpen, onClose }: SignInDialogProps) {
         <div className="text-center mb-6">
           <h2 className="text-2xl font-bold mb-2 text-gray-900 dark:text-white">Sign In</h2>
           <p className="text-gray-600 dark:text-gray-400">Choose how you want to sign in</p>
+          <p className="text-sm text-gray-500 dark:text-gray-400 mt-3">
+            Try without signing up. Create a free account to get 2 credits. When your free credits run out, purchase credits or subscribe to continue.
+          </p>
         </div>
 
         <div className="space-y-4">

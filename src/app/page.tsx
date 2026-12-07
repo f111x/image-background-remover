@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   title: {
     absolute: "Free AI Image Tools: Background, Watermark, PDF",
   },
-  description: "Remove backgrounds and watermarks, edit photos with AI and convert images to PDF online. 2 free credits, no design skills needed.",
+  description: "Remove backgrounds and watermarks, edit photos with AI and convert images to PDF online. Try without signing up; create a free account to get 2 credits.",
   alternates: { canonical: "/" },
 }
 

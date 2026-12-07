@@ -25,8 +25,12 @@ export function Hero() {
           <span className="block bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">in Seconds</span>
         </h1>
 
-        <p className="text-lg md:text-xl text-muted-foreground mb-8 max-w-3xl mx-auto">
+        <p className="text-lg md:text-xl text-muted-foreground mb-4 max-w-3xl mx-auto">
           Clean up photos, make AI-powered edits, and export polished results with simple tools built for ecommerce sellers, creators, and everyday productivity.
+        </p>
+
+        <p className="text-sm md:text-base text-muted-foreground mb-8 max-w-3xl mx-auto">
+          Try without signing up. Create a free account to get 2 credits. When your free credits run out, purchase credits or subscribe to continue.
         </p>
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
