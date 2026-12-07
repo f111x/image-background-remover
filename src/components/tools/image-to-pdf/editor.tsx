@@ -140,7 +140,7 @@ export function ImageToPDFEditor() {
     setError(null)
 
     if (isHome) {
-      trackToolUse("image-to-pdf")
+      trackToolUse("image-to-pdf", { page: isHome ? "home" : pathname })
     }
 
     try {
@@ -152,11 +152,11 @@ export function ImageToPDFEditor() {
         margin,
       })
       if (isHome) {
-        trackToolResult("image-to-pdf")
+        trackToolResult("image-to-pdf", { page: isHome ? "home" : pathname })
       }
       downloadPDF(blob, `imagetools-${Date.now()}.pdf`)
       if (isHome) {
-        trackToolExport("image-to-pdf")
+        trackToolExport("image-to-pdf", { page: isHome ? "home" : pathname })
       }
     } catch (err) {
       setError(err instanceof Error ? err.message : "PDF generation failed. Please try again")
