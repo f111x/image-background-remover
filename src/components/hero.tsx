@@ -5,10 +5,10 @@ import { Button } from "@/components/ui/button"
 import { Upload, Wand2, Eraser, FileText, Sparkles, ShieldCheck, Zap } from "lucide-react"
 
 const tools = [
-  { name: "Background Remover", href: "/tools/background-remover", icon: Upload, desc: "Remove image backgrounds and download transparent PNGs." },
-  { name: "Watermark Remover", href: "/tools/watermark-remover", icon: Eraser, desc: "Clean up watermarks, text, logos, and unwanted objects." },
-  { name: "AI Image Editor", href: "/tools/ai-editor", icon: Wand2, desc: "Edit photos with natural-language AI prompts." },
-  { name: "Image to PDF", href: "/tools/image-to-pdf", icon: FileText, desc: "Convert JPG, PNG, and WEBP images into PDF files." },
+  { name: "Background Remover", href: "/background-remover", icon: Upload, desc: "Create a transparent cutout from a product photo, portrait, or logo." },
+  { name: "Watermark Remover", href: "/tools/watermark-remover", icon: Eraser, desc: "Clean up unwanted text, logos, and objects in an image." },
+  { name: "AI Image Editor", href: "/tools/ai-editor", icon: Wand2, desc: "Edit photos with natural-language instructions." },
+  { name: "Image to PDF", href: "/tools/image-to-pdf", icon: FileText, desc: "Combine JPG, PNG, and WEBP images into a PDF." },
 ]
 
 export function Hero() {
@@ -17,32 +17,35 @@ export function Hero() {
       <div className="container mx-auto max-w-6xl text-center relative z-10">
         <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium mb-6">
           <Sparkles className="w-4 h-4" />
-          Free AI Image Tools Online
+          Simple online image editing
         </div>
 
         <h1 className="text-5xl md:text-7xl font-bold mb-6 text-gradient">
-          Create Better Images
-          <span className="block bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">in Seconds</span>
+          Remove backgrounds.
+          <span className="block bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">Keep the focus on your image.</span>
         </h1>
 
         <p className="text-lg md:text-xl text-muted-foreground mb-8 max-w-3xl mx-auto">
-          Clean up photos, make AI-powered edits, and export polished results with simple tools built for ecommerce sellers, creators, and everyday productivity.
+          Create clean cutouts for product listings, profiles, and social posts, then finish your work with simple photo and PDF tools.
         </p>
 
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
-          <Link href="/tools/background-remover">
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-6">
+          <Link href="/background-remover">
             <Button size="lg" className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white px-8 shadow-lg hover:shadow-xl transition-all duration-300">
               <Upload className="w-5 h-5 mr-2" />
-              Start with Background Remover
+              Remove a background
             </Button>
           </Link>
-          <Link href="/tools">
+          <Link href="/pricing">
             <Button size="lg" variant="outline" className="px-8 shadow-lg hover:shadow-xl transition-all duration-300">
-              <Sparkles className="w-5 h-5 mr-2" />
-              Explore All Tools
+              View pricing
             </Button>
           </Link>
         </div>
+
+        <p className="text-sm text-muted-foreground mb-12">
+          Need a different workflow? <Link href="/tools" className="underline underline-offset-4 hover:text-foreground">Explore all tools</Link>
+        </p>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 text-left mb-10">
           {tools.map((tool) => (
@@ -55,8 +58,8 @@ export function Hero() {
         </div>
 
         <div className="flex flex-wrap items-center justify-center gap-6 text-sm text-muted-foreground">
-          <div className="flex items-center gap-2"><Zap className="w-4 h-4 text-primary" /><span>Fast AI processing</span></div>
-          <div className="flex items-center gap-2"><ShieldCheck className="w-4 h-4 text-primary" /><span>Private image handling</span></div>
+          <div className="flex items-center gap-2"><Zap className="w-4 h-4 text-primary" /><span>Fast processing</span></div>
+          <div className="flex items-center gap-2"><ShieldCheck className="w-4 h-4 text-primary" /><span>Simple uploads</span></div>
           <div className="flex items-center gap-2"><Sparkles className="w-4 h-4 text-primary" /><span>No design skills needed</span></div>
         </div>
       </div>
