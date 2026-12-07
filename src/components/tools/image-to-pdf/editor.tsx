@@ -2,12 +2,14 @@
 
 import type React from "react"
 import { useState, useCallback } from "react"
+import { usePathname } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import { Upload, ImageIcon, Download, Loader2, FileText, X, Lock, Check } from "lucide-react"
 import { SignInDialog } from "@/components/sign-in-dialog"
 import { useLanguage } from "@/lib/i18n"
 import { useSupabaseUser } from "@/hooks/use-supabase-user"
+import { trackToolExport, trackToolResult, trackToolUse } from "@/lib/analytics"
 import {
   type ImageFile,
   type PageSize,
@@ -54,6 +56,8 @@ const MARGIN_OPTIONS: { value: PageMargin; label: string }[] = [
 const MAX_FILES = 20
 
 export function ImageToPDFEditor() {
+  const pathname = usePathname()
+  const isHome = pathname === "/"
   const { user, loading } = useSupabaseUser()
   const { t } = useLanguage()
 
@@ -135,6 +139,10 @@ export function ImageToPDFEditor() {
     setIsGenerating(true)
     setError(null)
 
+    if (isHome) {
+      trackToolUse("image-to-pdf")
+    }
+
     try {
       const blob = await generatePDF(images, {
         pageSize,
@@ -143,7 +151,13 @@ export function ImageToPDFEditor() {
         imageFit,
         margin,
       })
+      if (isHome) {
+        trackToolResult("image-to-pdf")
+      }
       downloadPDF(blob, `imagetools-${Date.now()}.pdf`)
+      if (isHome) {
+        trackToolExport("image-to-pdf")
+      }
     } catch (err) {
       setError(err instanceof Error ? err.message : "PDF generation failed. Please try again")
     } finally {
