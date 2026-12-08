@@ -3,6 +3,7 @@ import "./globals.css"
 import { Providers } from "./providers"
 import { PayPalProvider } from "@/components/paypal/PayPalProvider"
 import { Analytics } from "@vercel/analytics/next"
+import { AnalyticsLoader } from "@/components/analytics/analytics-loader"
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://imagetoolss.com"),
@@ -41,6 +42,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body className="antialiased">
+        <AnalyticsLoader />
         <Providers>
           <PayPalProvider>
             {children}
