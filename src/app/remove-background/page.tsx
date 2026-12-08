@@ -20,6 +20,18 @@ export default function Page() {
       <LandingPage title='Remove Background from Image Online' description='Remove image backgrounds automatically and download clean transparent results in seconds.' ctaHref='#remove-background-tool' ctaLabel='Upload Image' steps={['Upload your image', 'Let AI remove the background', 'Download your result']} benefits={['Automatic background removal', 'Transparent PNG output', 'Built for ecommerce product images, ID photos, and repeated batch workflows', 'Fast online workflow']} useCases={['Ecommerce product photos with clean, consistent backgrounds', 'Passport and ID photo preparation with a plain background', 'Batch processing for catalogs, listings, and large image sets', 'Logo assets, profile photos, and marketing images']} faqs={faqs} />
       <section id="remove-background-tool">
         <BackgroundRemoverEditor page="background-remover" />
+        <div className="container mx-auto max-w-5xl px-4 pb-10 text-center">
+          <p className="text-muted-foreground">
+            Need to collect images in one document? Use our{' '}
+            <a
+              href="/tools/image-to-pdf"
+              className="font-medium text-primary underline underline-offset-4"
+            >
+              free image to PDF converter
+            </a>{' '}
+            to merge JPG, PNG, or WEBP images into an editable PDF.
+          </p>
+        </div>
       </section>
       <section className="px-4 py-16 bg-secondary/30">
         <div className="container mx-auto max-w-5xl">
