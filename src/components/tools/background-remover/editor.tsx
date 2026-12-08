@@ -183,9 +183,9 @@ export function BackgroundRemoverEditor({ page }: { page: BackgroundRemoverPage 
             <span className="text-primary font-semibold text-sm uppercase tracking-wide">{t("bg_editor_section")}</span>
             <h2 className="text-4xl md:text-5xl font-bold mt-2 mb-4">{t("bg_editor_title")}</h2>
             <p className="text-muted-foreground text-lg font-normal max-w-2xl mx-auto">
-              Keep the focus on your image.
+              {t("bg_editor_subtitle")}
             </p>
-            <h2 className="text-2xl md:text-3xl font-bold mt-6 mb-3">{t("bg_editor_title")}</h2>
+            <h3 className="text-2xl md:text-3xl font-bold mt-6 mb-3">{t("upload_to_start")}</h3>
           </div>
 
           {/* Credits / Guest Notice Display */}
