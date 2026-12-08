@@ -16,6 +16,14 @@ export default function Page() {
   return (
     <Layout>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(toolFaqSchema(faqs)) }} />
+      <section className="pt-32 pb-16 px-4 bg-gradient-to-b from-background to-secondary/30">
+        <div className="container mx-auto max-w-5xl text-center">
+          <h1 className="text-4xl md:text-6xl font-bold mb-6">Remove image background online</h1>
+          <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto mb-8">
+            Remove image backgrounds automatically with AI. Upload JPG, PNG, or WEBP images and download transparent PNG files in seconds.
+          </p>
+        </div>
+      </section>
       <BackgroundRemoverEditor />
       <ToolContent
         title='How to remove background from an image'
