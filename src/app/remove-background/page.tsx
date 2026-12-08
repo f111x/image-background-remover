@@ -3,6 +3,7 @@ import { Layout } from "@/components/layout"
 import { LandingPage } from "@/components/seo/landing-page"
 import { toolFaqSchema } from "@/components/seo/tool-content"
 import { BackgroundRemoverEditor } from "@/components/tools/background-remover/editor"
+import { FunnelTracker } from "@/components/analytics/funnel-tracker"
 
 const faqs = [{ question: 'Can I remove backgrounds online?', answer: 'Yes. Upload an image and use ImageTools to remove the background online.' },{ question: 'Can I make the background transparent?', answer: 'Yes. The background remover is designed for transparent PNG-style output.' },{ question: 'What files are supported?', answer: 'JPG, PNG, and WEBP images are supported.' },{ question: 'Is this useful for ecommerce?', answer: 'Yes. It works well for product photos, online stores, and marketplace listings.' }]
 
@@ -16,6 +17,7 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <Layout>
+      <FunnelTracker page="remove-background" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(toolFaqSchema(faqs)) }} />
       <LandingPage title='Remove Background from Image Online' description='Remove image backgrounds automatically and download clean transparent results in seconds.' ctaHref='#remove-background-tool' ctaLabel='Upload Image' steps={['Upload your image', 'Let AI remove the background', 'Download your result']} benefits={['Automatic background removal', 'Transparent PNG output', 'Built for ecommerce product images, ID photos, and repeated batch workflows', 'Fast online workflow']} useCases={['Ecommerce product photos with clean, consistent backgrounds', 'Passport and ID photo preparation with a plain background', 'Batch processing for catalogs, listings, and large image sets', 'Logo assets, profile photos, and marketing images']} faqs={faqs} />
       <section id="remove-background-tool">
