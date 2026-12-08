@@ -5,6 +5,7 @@ import { UseCases } from "@/components/testimonials"
 import { FAQ } from "@/components/faq"
 import { FunnelTracker } from "@/components/analytics/funnel-tracker"
 import { BackgroundRemoverEditor } from "@/components/tools/background-remover/editor"
+import Link from "next/link"
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
@@ -31,6 +32,14 @@ export default function Home() {
       }) }} />
       <Hero />
       <Features />
+      <section className="px-4 pb-20 text-center">
+        <Link
+          href="/tools/image-to-pdf"
+          className="underline underline-offset-4 hover:text-foreground"
+        >
+          Convert images to PDF
+        </Link>
+      </section>
       <BackgroundRemoverEditor page="home" />
       <UseCases />
       <FAQ />
