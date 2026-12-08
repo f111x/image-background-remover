@@ -17,7 +17,7 @@ function getEventPath() {
 export function reportSiteEvent(name: SiteEventName, props?: SiteEventProperties) {
   if (typeof window === "undefined") return
 
-  void fetch("/api/_site/events", {
+  void fetch("/api/site-events", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({

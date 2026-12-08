@@ -97,17 +97,19 @@ export async function POST(request: NextRequest) {
   const event = parseEvent(body)
   if (!event) return jsonError("Invalid event payload", 400)
 
-  const db = getDb()
-  if (!db) return jsonError("Events storage is not configured", 503)
-
-  const occurredAt = new Date().toISOString()
   const id = generateEventId()
+  const occurredAt = new Date().toISOString()
+  const db = getDb()
+
+  if (!db) {
+    return NextResponse.json({ success: true, id, stored: false }, { status: 202 })
+  }
 
   try {
     await insertEvent(db, { ...event, id, occurred_at: occurredAt })
-    return NextResponse.json({ success: true, id }, { status: 201 })
+    return NextResponse.json({ success: true, id, stored: true }, { status: 201 })
   } catch (error) {
     console.error("Failed to record site event", error)
-    return jsonError("Failed to record event", 500)
+    return NextResponse.json({ success: true, id, stored: false }, { status: 202 })
   }
 }
