@@ -2,6 +2,7 @@
 
 import { useState } from "react"
 import { PayPalButtons } from "@paypal/react-paypal-js"
+import { reportSiteEvent } from "@/lib/analytics"
 
 interface PayPalButtonsProps {
   packageName: string
@@ -54,6 +55,10 @@ export function PayPalCheckout({ packageName, price, credits, onSuccess }: PayPa
             const verifyData = await verifyResponse.json()
             
             if (verifyData.success) {
+              reportSiteEvent("paypal_purchase_success", {
+                package: packageName,
+                credits,
+              })
               onSuccess?.(credits)
             } else {
               setMessage(verifyData.error || "Payment verification failed")

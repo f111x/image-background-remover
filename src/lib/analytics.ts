@@ -4,7 +4,14 @@ export type FunEventName = "fun:visits" | "fun:use" | "fun:result" | "fun:export
 
 export type FunEventProperties = Record<string, unknown>
 
-export type SiteEventName = "page_view" | "tool_use" | "tool_result" | "tool_export"
+export type SiteEventName =
+  | "page_view"
+  | "tool_use"
+  | "tool_result"
+  | "tool_export"
+  | "paypal_purchase_success"
+  | "paypal_subscription_success"
+  | "credit_balance_changed"
 
 export type SiteEventProperties = Record<string, unknown>
 
@@ -17,7 +24,7 @@ function getEventPath() {
 export function reportSiteEvent(name: SiteEventName, props?: SiteEventProperties) {
   if (typeof window === "undefined") return
 
-  void fetch("/api/_site/events", {
+  void fetch("/api/site-events", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({

@@ -30,7 +30,7 @@ export default function Page() {
       <FunnelTracker page="background-remover" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(toolFaqSchema(faqs)) }} />
       <LandingPage
-        title="Background Remover Online"
+        title="Remove image background online"
         description="Create a transparent PNG cutout from a product photo, portrait, logo, or social image."
         ctaHref="#editor"
         ctaLabel="Upload an image"
