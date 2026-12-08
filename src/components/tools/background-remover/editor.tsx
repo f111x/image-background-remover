@@ -181,10 +181,10 @@ export function BackgroundRemoverEditor({ page }: { page: BackgroundRemoverPage 
         <div className="container mx-auto max-w-6xl">
           <div className="text-center mb-12">
             <span className="text-primary font-semibold text-sm uppercase tracking-wide">{t("bg_editor_section")}</span>
-            <h1 className="text-4xl md:text-5xl font-bold mt-2 mb-4">Remove image background online</h1>
-            <h2 className="text-muted-foreground text-lg font-normal max-w-2xl mx-auto">
+            <h1 className="text-4xl md:text-5xl font-bold mt-2 mb-4">{t("bg_editor_title")}</h1>
+            <p className="text-muted-foreground text-lg font-normal max-w-2xl mx-auto">
               Keep the focus on your image.
-            </h2>
+            </p>
             <h2 className="text-2xl md:text-3xl font-bold mt-6 mb-3">{t("bg_editor_title")}</h2>
           </div>
 
