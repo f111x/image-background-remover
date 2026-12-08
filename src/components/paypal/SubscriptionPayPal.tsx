@@ -2,6 +2,7 @@
 
 import { useState } from "react"
 import { useLanguage } from "@/lib/i18n"
+import { reportSiteEvent } from "@/lib/analytics"
 
 interface SubscriptionPayPalProps {
   planName: string
@@ -33,6 +34,10 @@ export function SubscriptionPayPal({ planName, credits, price }: SubscriptionPay
 
       // Redirect to PayPal approval URL
       if (data.approvalUrl) {
+        reportSiteEvent("paypal_subscription_success", {
+          plan: planName,
+          credits,
+        })
         window.location.href = data.approvalUrl
       }
     } catch (err: any) {
