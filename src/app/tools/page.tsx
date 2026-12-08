@@ -40,7 +40,7 @@ const tools = [
   {
     id: "image-to-pdf",
     name: "Image to PDF",
-    description: "Convert your images into professional PDF documents. Free to use, no credits required.",
+    description: "Convert JPG, PNG, and WEBP images into an editable PDF document. Free to use, no credits required.",
     href: "/tools/image-to-pdf",
     icon: FileText,
     status: "live" as const,
