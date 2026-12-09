@@ -37,6 +37,8 @@ export function reportSiteEvent(name: SiteEventName, props?: SiteEventProperties
 
 /** Track the shared funnel events used by the image tools. */
 export function trackFunEvent(event: FunEventName, properties?: FunEventProperties) {
+  if (typeof window === "undefined") return
+
   track(event, properties)
 
   const siteEventNames: Partial<Record<FunEventName, SiteEventName>> = {
