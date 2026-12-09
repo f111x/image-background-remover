@@ -1,9 +1,9 @@
 import { Layout } from "@/components/layout"
 import { Hero } from "@/components/hero"
 import { Features } from "@/components/features"
-import { UseCases } from "@/components/testimonials"
+import { UseCases } from "@/components/showcase"
 import { FAQ } from "@/components/faq"
-import { FunnelTracker } from "@/components/analytics/funnel-tracker"
+import { FunnelVisitTracker } from "@/components/analytics/funnel-visit-tracker"
 import { BackgroundRemoverEditor } from "@/components/tools/background-remover/editor"
 import Link from "next/link"
 import type { Metadata } from "next"
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <Layout>
-      <FunnelTracker page="home" />
+      <FunnelVisitTracker page="home" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
         "@context": "https://schema.org",
         "@type": "SoftwareApplication",

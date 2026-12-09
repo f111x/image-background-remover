@@ -4,13 +4,13 @@ import { Layout } from "@/components/layout"
 import { LandingPage } from "@/components/seo/landing-page"
 import { toolFaqSchema } from "@/components/seo/tool-content"
 import { BackgroundRemoverEditor } from "@/components/tools/background-remover/editor"
-import { FunnelTracker } from "@/components/analytics/funnel-tracker"
+import { FunnelVisitTracker } from "@/components/analytics/funnel-visit-tracker"
 
 const faqs = [
   { question: "Can I remove backgrounds online?", answer: "Yes. Upload a JPG, PNG, or WEBP image and use the editor to create a transparent PNG." },
-  { question: "What output does the background remover provide?", answer: "The current exporter returns a PNG with transparency. The file size varies with the image, commonly ranging from a few hundred KB to several MB." },
-  { question: "Can I process several product images at once?", answer: "The current editor processes one image at a time. You can reset it and repeat the workflow for each product image." },
-  { question: "What happens when I run out of credits?", answer: "Visitors can try one image without registering. Registered users receive 2 free credits, with each background-removal image using 1 credit. When both credits are used, further processing stops with an insufficient-credits message until you log in or add more credits." },
+  { question: "What output does the background remover provide?", answer: "The current exporter returns a PNG with transparency. There is no separate output-size limit; output size varies with the source image and the amount of subject detail." },
+  { question: "Can I process several product images at once?", answer: "The current editor processes one image at a time. For an ecommerce catalogue, reset the editor and repeat the workflow for each product image." },
+  { question: "What happens when I run out of credits?", answer: "Visitors are subject to the upstream provider's free-layer limits. Registered users receive 2 free credits, with each background-removal image using 1 credit. When the balance is exhausted, processing stops with an insufficient-credits message until more credits are available." },
 ]
 
 export const metadata: Metadata = {
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <Layout>
-      <FunnelTracker page="background-remover" />
+      <FunnelVisitTracker page="background-remover" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(toolFaqSchema(faqs)) }} />
       <LandingPage
         title="Remove image background online"
@@ -46,10 +46,10 @@ export default function Page() {
             <div>
               <h2 className="text-2xl md:text-3xl font-bold mb-4">What the export actually supports</h2>
               <p className="text-muted-foreground mb-4">
-                Upload JPG, PNG, or WEBP files up to 10 MB. The current processing endpoint returns one transparent PNG for each request. Output size depends on the source dimensions and image content; a typical result is a few hundred KB to several MB.
+                Upload JPG, PNG, or WEBP files up to 10 MB. The current processing endpoint returns one transparent PNG for each request. There is no separate output-size limit: output size varies with the source dimensions, image content, and subject detail, so a result may range from a few hundred KB to several MB.
               </p>
               <p className="text-muted-foreground">
-                There is no built-in multi-file batch queue yet. For a product catalogue, process each image separately with the reset action, then download the finished PNGs together from your device.
+                The editor currently processes one image per request, with no built-in multi-file batch queue. For an ecommerce catalogue, process each image separately: upload it, remove the background, inspect the transparent edges, download the PNG, reset the editor, and continue with the next product.
               </p>
             </div>
             <div>
@@ -58,7 +58,7 @@ export default function Page() {
                 Use the transparent result for marketplace listings, catalogue cutouts, storefront preparation, and product comparison images. The same workflow can prepare portrait cutouts, logos, and social graphics.
               </p>
               <p className="text-muted-foreground mb-6">
-                The current PNG exporter does not add a watermark. Visitors can try one image without registering. Registered users receive 2 free credits for background removal, and each image uses 1 credit. When both credits are used, further processing is stopped with an insufficient-credits message until you log in or add more credits.
+                The site does not actively add a watermark or remove one that is already present. If the upstream provider returns a marked file, the site passes that result through without additional mark processing. Visitors are subject to the upstream provider's free-layer limits. Registered users receive 2 free credits for background removal, and each image uses 1 credit; once the balance is exhausted, processing stops with an insufficient-credits message until more credits are available.
               </p>
               <Link href="/pricing" className="inline-flex items-center gap-2 font-semibold text-primary hover:underline">
                 See credit packages and plans
