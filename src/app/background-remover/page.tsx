@@ -10,7 +10,7 @@ const faqs = [
   { question: "Can I make the background transparent?", answer: "Yes. The processed result is returned as a PNG with a transparent background." },
   { question: "What files are supported?", answer: "JPG, PNG, and WEBP images are supported. The uploaded file must be no larger than 10 MB." },
   { question: "Can I process a batch of product photos?", answer: "The current editor accepts one image at a time. For a catalog, process and download each image in turn; each successful logged-in processing uses one credit." },
-  { question: "What happens when my free credits run out?", answer: "A logged-in user with zero available credits receives an insufficient-credits response and is asked to purchase more credits. Guest processing does not consume ImageTools credits, but the upstream service can still reject a request." },
+  { question: "What happens when my free credits run out?", answer: "A logged-in user with no available credits cannot continue processing and receives an insufficient-credits response. Guest processing does not consume ImageTools credits, but the upstream service's free tier and availability limits can still cause a request to fail." },
 ]
 
 export const metadata: Metadata = {
@@ -77,7 +77,7 @@ export default function Page() {
           <div className="rounded-2xl border p-6">
             <h3 className="text-xl font-semibold mb-3">Watermarks and free credits</h3>
             <p className="text-muted-foreground mb-3">
-              ImageTools does not add or remove watermarks. If Remove.bg returns a watermarked PNG, that exact file is shown in the result preview and offered for download. Logged-in processing deducts one credit after a successful result. A new account receives two ImageTools credits, and a request made with no available credits is stopped with an insufficient-credits message. Guests do not spend ImageTools credits, but an upstream free-tier or service limit can still cause the request to fail.
+              ImageTools does not actively add or remove watermarks. If the upstream service returns a file with a watermark or other marker, ImageTools does not additionally process or alter that marker; the returned file is shown in the result preview and offered for download. Logged-in processing deducts one credit after a successful result. A new account receives two ImageTools credits, and a logged-in request made with no available credits cannot continue and is stopped with an insufficient-credits message. Guests do not spend ImageTools credits, but an upstream free-tier limit, service availability limit, or other upstream restriction can still cause the request to fail.
             </p>
             <p className="text-muted-foreground">
               Need more credits for a product-image workflow? <a href="/pricing" className="text-primary underline underline-offset-4">View pricing and credit packages</a>.
