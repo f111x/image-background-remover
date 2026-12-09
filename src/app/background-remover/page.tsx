@@ -10,7 +10,7 @@ const faqs = [
   { question: "Can I remove backgrounds online?", answer: "Yes. Upload a JPG, PNG, or WEBP image and use the editor to create a transparent PNG." },
   { question: "What output does the background remover provide?", answer: "The current exporter returns a PNG with transparency. The file size varies with the image, commonly ranging from a few hundred KB to several MB." },
   { question: "Can I process several product images at once?", answer: "The current editor processes one image at a time. You can reset it and repeat the workflow for each product image." },
-  { question: "What happens when I run out of credits?", answer: "Guests can continue to try the tool without spending credits. A signed-in user with no available credits receives an insufficient-credits message and must add credits before processing another image." },
+  { question: "What happens when I run out of credits?", answer: "Visitors can try one image without registering. Registered users receive 2 free credits, with each background-removal image using 1 credit. When both credits are used, further processing stops with an insufficient-credits message until you log in or add more credits." },
 ]
 
 export const metadata: Metadata = {
@@ -58,7 +58,7 @@ export default function Page() {
                 Use the transparent result for marketplace listings, catalogue cutouts, storefront preparation, and product comparison images. The same workflow can prepare portrait cutouts, logos, and social graphics.
               </p>
               <p className="text-muted-foreground mb-6">
-                The current PNG exporter does not add a watermark. Guests can try processing without using a credit. Signed-in processing uses one credit per image; when the balance reaches zero, further processing is stopped with an insufficient-credits message.
+                The current PNG exporter does not add a watermark. Visitors can try one image without registering. Registered users receive 2 free credits for background removal, and each image uses 1 credit. When both credits are used, further processing is stopped with an insufficient-credits message until you log in or add more credits.
               </p>
               <Link href="/pricing" className="inline-flex items-center gap-2 font-semibold text-primary hover:underline">
                 See credit packages and plans
