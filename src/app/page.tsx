@@ -10,9 +10,9 @@ import type { Metadata } from "next"
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Remove Image Background Online — ImageTools",
+    absolute: "Free AI Image Tools: Background, Watermark, PDF",
   },
-  description: "Remove image background online with a fast, easy AI tool. Create transparent product photos, portraits, and logos, then try once without registering.",
+  description: "Remove backgrounds and watermarks, edit photos with AI and convert images to PDF online. 2 free credits, no design skills needed.",
   alternates: { canonical: "/" },
 }
 
