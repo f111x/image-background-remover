@@ -8,7 +8,7 @@ const examples = [
   { before: "/placeholder-before.jpg", after: "/placeholder-after.jpg", labelKey: "img_ecommerce_title" },
 ]
 
-export function Showcase() {
+export function UseCases() {
   const { t } = useLanguage()
 
   return (

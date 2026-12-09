@@ -1,7 +1,7 @@
 import { Layout } from "@/components/layout"
 import { Hero } from "@/components/hero"
 import { Features } from "@/components/features"
-import { UseCases } from "@/components/testimonials"
+import { UseCases } from "@/components/showcase"
 import { FAQ } from "@/components/faq"
 import type { Metadata } from "next"
 import { FunnelVisitTracker } from "@/components/analytics/funnel-visit-tracker"

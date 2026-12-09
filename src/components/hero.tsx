@@ -21,7 +21,7 @@ export function Hero() {
         </div>
 
         <h1 className="text-5xl md:text-7xl font-bold mb-6 text-gradient">
-          AI Image Tools
+          AI Image Editing Tools
         </h1>
 
         <p className="text-lg md:text-xl text-muted-foreground mb-8 max-w-3xl mx-auto">
