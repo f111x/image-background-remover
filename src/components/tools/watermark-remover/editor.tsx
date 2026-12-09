@@ -361,10 +361,6 @@ export function WatermarkRemoverEditor() {
     setError(null)
     setResultImage(null)
 
-    if (isHome) {
-      trackToolUse("watermark-remover")
-    }
-
     try {
       const maskFile = generateMaskFile()
       if (!maskFile) {
@@ -374,6 +370,10 @@ export function WatermarkRemoverEditor() {
       const formData = new FormData()
       formData.append("image_file", imageFile)
       formData.append("mask_file", maskFile)
+
+      if (isHome) {
+        trackToolUse("watermark-remover")
+      }
 
       const response = await fetch("/api/watermark-remove", {
         method: "POST",
