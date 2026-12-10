@@ -9,7 +9,7 @@ import { SignInDialog } from "./sign-in-dialog"
 import { useLanguage } from "@/lib/i18n"
 import { useSupabaseUser } from "@/hooks/use-supabase-user"
 import { track } from "@vercel/analytics"
-import { trackFunEvent, trackToolExport } from "@/lib/analytics"
+import { trackToolExport, trackToolResult, trackToolUse } from "@/lib/analytics"
 
 type BackgroundRemoverPage = "home" | "background-remover"
 
@@ -95,7 +95,7 @@ export function BackgroundRemoverEditor({ page }: { page: BackgroundRemoverPage 
       const formData = new FormData()
       formData.append("image_file", file)
 
-      trackFunEvent("fun:use", { page, tool: "background-remover" })
+      trackToolUse("background-remover", { page })
       const response = await fetch("/api/remove-bg", {
         method: "POST",
         body: formData,
@@ -133,9 +133,8 @@ export function BackgroundRemoverEditor({ page }: { page: BackgroundRemoverPage 
       const resultUrl = URL.createObjectURL(blob)
       setResultImage(resultUrl)
       track("background_remover_success")
-      trackFunEvent("fun:result", {
+      trackToolResult("background-remover", {
         page,
-        tool: "background-remover",
         status: response.headers.get("X-Is-Guest") === "true" ? "watermarked" : "ready",
       })
       
@@ -201,7 +200,7 @@ export function BackgroundRemoverEditor({ page }: { page: BackgroundRemoverPage 
               </div>
             ) : !loading && !user ? (
               <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-purple-500/20 text-purple-300 text-sm">
-                <span>👋 Guest Mode — No login required to try · <button onClick={() => setShowSignIn(true)} className="underline hover:text-purple-200">{t("login")} to use credits</button></span>
+                <span>👋 Try 1 image without registering · <button onClick={() => setShowSignIn(true)} className="underline hover:text-purple-200">{t("login")} to get 2 free credits</button></span>
               </div>
             ) : null}
           </div>

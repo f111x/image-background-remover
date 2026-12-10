@@ -1,33 +1,41 @@
 "use client"
 
-import { useLanguage } from "@/lib/i18n"
-
-const examples = [
-  { before: "/placeholder-before.jpg", after: "/placeholder-after.jpg", labelKey: "img_product_title" },
-  { before: "/placeholder-before.jpg", after: "/placeholder-after.jpg", labelKey: "img_portrait_title" },
-  { before: "/placeholder-before.jpg", after: "/placeholder-after.jpg", labelKey: "img_ecommerce_title" },
+const useCases = [
+  {
+    title: "Ecommerce product images",
+    description: "Start with a JPG, PNG, or WEBP product photo from a catalogue or marketplace listing. Create a transparent PNG cutout, then place it on a clean storefront canvas, category page, comparison graphic, or campaign layout.",
+  },
+  {
+    title: "ID photos and profile portraits",
+    description: "Upload a front-facing portrait with a plain or distracting background. Create a transparent PNG cutout for a profile photo, passport or ID-photo workflow, staff directory, application profile, or video-call tile, then compose it on the required background.",
+  },
+  {
+    title: "Social posts and campaign graphics",
+    description: "Upload a portrait, logo, or product image and receive a transparent PNG that can be composed into a social post, presentation, poster, email banner, or landing page without exporting every social asset separately.",
+  },
+  {
+    title: "Batch image-to-PDF documents",
+    description: "Select JPG, PNG, WEBP, or GIF files for an Image to PDF workflow and combine them into one document. Choose page size, orientation, layout, fit mode, and margins, then generate a PDF for receipts, scanned pages, product catalogues, or a multi-image handout.",
+  },
 ]
 
-export function Showcase() {
-  const { t } = useLanguage()
+export function UseCases() {
 
   return (
     <section className="py-20 px-4">
       <div className="container mx-auto max-w-6xl">
         <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">{t("showcase_title")}</h2>
+          <h2 className="text-3xl md:text-4xl font-bold mb-4">Practical workflows for images and documents</h2>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-            {t("showcase_subtitle")}
+            Start with the file you have and end with an asset you can use: a transparent cutout for a design, or a configured PDF for documents and catalogues.
           </p>
         </div>
 
         <div className="grid md:grid-cols-3 gap-8">
-          {examples.map((example, index) => (
-            <div key={index} className="text-center">
-              <div className="bg-muted/30 rounded-xl p-4 mb-4 aspect-square flex items-center justify-center">
-                <span className="text-muted-foreground text-sm">{t("example")} {index + 1}</span>
-              </div>
-              <p className="text-sm font-medium">{t(example.labelKey)}</p>
+          {useCases.map((useCase, index) => (
+            <div key={index} className="bg-background rounded-xl p-6 shadow-sm">
+              <h3 className="font-bold text-lg mb-3">{useCase.title}</h3>
+              <p className="text-muted-foreground">{useCase.description}</p>
             </div>
           ))}
         </div>

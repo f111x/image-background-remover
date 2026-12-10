@@ -17,8 +17,8 @@ const plans = [
     period: "",
     credits: 2,
     features: [
-      "2 free credits for logged-in users",
-      "1 image uses 1 credit",
+      "2 free credits for registered users",
+      "1 background-removal image uses 1 credit",
       "Processing stops when credits run out",
       "Log in or purchase more credits to continue",
       "Visitors can try one image without registering",
@@ -28,7 +28,7 @@ const plans = [
   },
   {
     billing: "Monthly",
-    name: "Basic Monthly",
+    name: "Basic",
     price: "$5",
     period: "/month",
     credits: 75,
@@ -44,57 +44,27 @@ const plans = [
     action: "Subscribe monthly",
   },
   {
-    billing: "Monthly",
-    name: "Pro Monthly",
-    price: "$15",
-    period: "/month",
-    credits: 300,
-    features: [
-      "300 credits per month",
-      "Credits refresh monthly",
-      "Unused credits roll over",
-      "Priority processing",
-      "Highest quality downloads",
-      "Best for ecommerce sellers and creators",
-    ],
-    popular: true,
-    action: "Subscribe monthly",
-  },
-  {
     billing: "Annual",
-    name: "Basic Annual",
+    name: "Basic",
     price: "$48",
     period: "/year",
     credits: 900,
     features: [
       "900 credits per year",
-      "Save 20% compared with monthly",
       "Unused credits roll over",
       "High quality downloads",
       "No watermark for logged-in processing",
       "Email support",
     ],
-    popular: false,
-    action: "Subscribe annually",
-  },
-  {
-    billing: "Annual",
-    name: "Pro Annual",
-    price: "$144",
-    period: "/year",
-    credits: 3600,
-    features: [
-      "3,600 credits per year",
-      "Save 20% compared with monthly",
-      "Unused credits roll over",
-      "Priority processing",
-      "Highest quality downloads",
-      "Best for ecommerce sellers and creators",
-    ],
     popular: true,
     action: "Subscribe annually",
   },
 ]
+
+const monthlyPlan = plans.find((plan) => plan.billing === "Monthly")!
+const annualPlan = plans.find((plan) => plan.billing === "Annual")!
+const annualSavings = Number(annualPlan.price.replace("$", "")) * 12 - Number(monthlyPlan.price.replace("$", "")) * 12
+const annualSavingsPercent = Math.round((annualSavings / (Number(monthlyPlan.price.replace("$", "")) * 12)) * 100)
 
 export default function PricingPage() {
   const { t } = useLanguage()
@@ -132,7 +102,7 @@ export default function PricingPage() {
                 <div className="text-center mb-6">
                   <span className="text-5xl font-bold">{plan.price}</span><span className="text-gray-400">{plan.period}</span>
                   <div className="mt-2"><span className="inline-flex items-center gap-1 px-3 py-1 bg-green-100 text-green-600 text-sm rounded-full"><Zap className="w-3 h-3" />{plan.credits.toLocaleString()} {plan.billing === "Free" ? "free credits" : plan.billing === "Monthly" ? "credits/month" : "credits/year"}</span></div>
-                  {plan.billing === "Annual" && <p className="text-xs font-semibold text-green-600 mt-2">Save 20% compared with monthly</p>}
+                  {plan.billing === "Annual" && <p className="text-xs font-semibold text-green-600 mt-2">Save ${annualSavings} ({annualSavingsPercent}%) compared with monthly</p>}
                   {plan.billing === "Monthly" && <p className="text-xs text-gray-400 mt-2">Auto-renews monthly</p>}
                 </div>
                 <ul className="space-y-3 mb-8">
@@ -142,16 +112,16 @@ export default function PricingPage() {
                   <a href="/login" className="w-full py-3 rounded-xl font-semibold transition-all flex items-center justify-center gap-2 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white shadow-lg">{plan.action}</a>
                 ) : !user ? (
                   <a href="/login" className="w-full py-3 rounded-xl font-semibold transition-all flex items-center justify-center gap-2 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white shadow-lg">{t("login_to_subscribe")}</a>
-                ) : subscribing === plan.name ? (
+                ) : subscribing === `${plan.billing}-${plan.name}` ? (
                   <SubscriptionPayPal planName={plan.name} credits={plan.credits} price={plan.price.replace("$", "").replace("/month", "").replace("/year", "")} />
                 ) : (
-                  <button onClick={() => setSubscribing(plan.name)} className={`w-full py-3 rounded-xl font-semibold transition-all flex items-center justify-center gap-2 ${plan.popular ? "bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white shadow-lg" : "bg-gray-100 hover:bg-gray-200 text-gray-900"}`}><RefreshCw className="w-4 h-4" />{plan.action}</button>
+                  <button onClick={() => setSubscribing(`${plan.billing}-${plan.name}`)} className={`w-full py-3 rounded-xl font-semibold transition-all flex items-center justify-center gap-2 ${plan.popular ? "bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white shadow-lg" : "bg-gray-100 hover:bg-gray-200 text-gray-900"}`}><RefreshCw className="w-4 h-4" />{plan.action}</button>
                 )}
               </div>
             ))}
           </div>
           <p className="text-sm text-gray-500 text-center max-w-3xl mx-auto mt-8">
-            Visitors can try one image without registering. The 2 free credits are available to logged-in users; each image uses 1 credit. When both credits are used, processing stops and you will be asked to log in or purchase more credits.
+            Visitors can try one image without registering. Registered users receive 2 free credits for background removal, and each background-removal image uses 1 credit. When both credits are used, further processing stops and you will be asked to log in or purchase more credits.
           </p>
         </div>
 
@@ -164,7 +134,7 @@ export default function PricingPage() {
 
         <div className="text-center bg-gradient-to-r from-purple-50 to-pink-50 rounded-2xl p-12 max-w-3xl mx-6 mb-8 border border-purple-100">
           <h2 className="text-2xl font-bold mb-4">{t("get_started_free")}</h2>
-          <p className="text-gray-500 mb-6">Log in to receive 2 free credits. Each image uses 1 credit, and processing stops when your credits run out.</p>
+          <p className="text-gray-500 mb-6">Log in to receive 2 free credits. Each background-removal image uses 1 credit, and processing stops when your credits run out.</p>
           <a href="/login" className="inline-flex items-center gap-2 bg-gradient-to-r from-purple-600 to-pink-600 text-white px-8 py-4 rounded-xl font-semibold hover:from-purple-700 hover:to-pink-700 transition-all shadow-lg">{t("get_started_free")}<ArrowRight className="w-4 h-4" /></a>
         </div>
       </div>
