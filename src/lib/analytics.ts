@@ -4,6 +4,17 @@ export type FunEventName = "fun:visits" | "fun:use" | "fun:result" | "fun:export
 
 export type FunEventProperties = Record<string, unknown>
 
+export type FunUseProperties = FunEventProperties & {
+  page: string
+  tool: string
+}
+
+export type FunResultProperties = FunEventProperties & {
+  page: string
+  tool: string
+  status: "ready" | "watermarked"
+}
+
 export type SiteEventName =
   | "page_view"
   | "tool_use"
@@ -53,11 +64,11 @@ export function trackFunEvent(event: FunEventName, properties?: FunEventProperti
 
 export const trackEvent = trackFunEvent
 
-export function trackToolUse(tool: string, properties?: FunEventProperties) {
+export function trackToolUse(tool: string, properties: Omit<FunUseProperties, "tool">) {
   trackFunEvent("fun:use", { tool, ...properties })
 }
 
-export function trackToolResult(tool: string, properties?: FunEventProperties) {
+export function trackToolResult(tool: string, properties: Omit<FunResultProperties, "tool">) {
   trackFunEvent("fun:result", { tool, ...properties })
 }
 
