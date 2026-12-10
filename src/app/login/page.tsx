@@ -170,6 +170,9 @@ export default function LoginPage() {
                   {t("sign_up")}
                 </Link>
               </p>
+              <p className="text-center text-xs text-gray-500 mt-3">
+                For signed-in processing, each image uses 1 credit. Processing stops with a prompt when your credits run out.
+              </p>
             </>
           ) : (
             <>

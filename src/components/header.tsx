@@ -140,9 +140,13 @@ export function Header() {
             </nav>
 
             <nav className="flex items-center gap-4">
-              <Link href="/pricing" className="text-sm font-medium text-muted-foreground hover:text-primary">
+              <Link
+                href="/pricing" className="text-sm font-medium text-muted-foreground hover:text-primary">
                 {t("nav_pricing")}
               </Link>
+              <span className="hidden xl:inline text-xs text-muted-foreground" title="Signed-in image processing uses 1 credit per image. Processing stops when credits run out.">
+                1 credit per image
+              </span>
               <Link href="/faq" className="text-sm font-medium text-muted-foreground hover:text-primary">
                 {t("nav_faq")}
               </Link>

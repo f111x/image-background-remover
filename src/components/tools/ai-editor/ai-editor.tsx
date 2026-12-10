@@ -154,7 +154,7 @@ export function AIEditor() {
           return
         }
         if (data.code === "INSUFFICIENT_CREDITS") {
-          setError(`${t("error_insufficient")} (Required: 2 credits)`)
+          setError(`${t("error_insufficient")} (1 credit per image; processing stopped)`)
           setIsGenerating(false)
           return
         }
@@ -240,11 +240,11 @@ export function AIEditor() {
                   : "bg-red-500/20 text-red-400"
               }`}>
                 <Coins className="w-4 h-4" />
-                <span>{credits} credits available (2 credits/generation)</span>
+                <span>{credits} credits available · 1 credit per image</span>
               </div>
             ) : !loading && !user ? (
               <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-purple-500/20 text-purple-300 text-sm">
-                <span>👋 Guest Mode — No login required to try · <button onClick={() => setShowSignIn(true)} className="underline hover:text-purple-200">{t("login")} to use credits</button></span>
+                <span>Sign in to process images with credits. Each image uses 1 credit; processing stops with a prompt when credits run out. <button onClick={() => setShowSignIn(true)} className="underline hover:text-purple-200">{t("login")}</button></span>
               </div>
             ) : null}
           </div>
@@ -379,7 +379,7 @@ export function AIEditor() {
                   {/* Generate Button */}
                   <Button
                     onClick={handleGenerate}
-                    disabled={!prompt.trim() || isGenerating || loading || (!user && credits !== null && credits < 2)}
+                    disabled={!prompt.trim() || isGenerating || loading || (user && credits !== null && credits < 1)}
                     className="w-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white font-bold text-lg py-6 rounded-xl"
                   >
                     {isGenerating ? (
@@ -390,7 +390,7 @@ export function AIEditor() {
                     ) : !user ? (
                       <>
                         <Sparkles className="w-6 h-6 mr-3" />
-                        {t("editor_generate_btn")} (Guest)
+                        {t("editor_generate_btn")} (1 credit)
                       </>
                     ) : (
                       <>

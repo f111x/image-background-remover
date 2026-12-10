@@ -3,7 +3,7 @@ import { Layout } from "@/components/layout"
 import { AIEditor } from "@/components/tools/ai-editor/ai-editor"
 import { ToolContent, toolFaqSchema } from "@/components/seo/tool-content"
 
-const faqs = [{ question: 'What can I edit with prompts?', answer: 'You can ask for background changes, style changes, object edits, lighting improvements, and creative transformations.' },{ question: 'Do I need design skills?', answer: 'No. Describe what you want in plain English and let AI generate the result.' },{ question: 'Can I use reference images?', answer: 'Yes, the editor supports reference images for more context.' },{ question: 'Does AI editing use credits?', answer: 'Yes, AI generation and editing can use credits based on your plan.' }]
+const faqs = [{ question: 'What can I edit with prompts?', answer: 'You can ask for background changes, style changes, object edits, lighting improvements, and creative transformations.' },{ question: 'Do I need design skills?', answer: 'No. Describe what you want in plain English and let AI generate the result.' },{ question: 'Can I use reference images?', answer: 'Yes, the editor supports reference images for more context.' },{ question: 'Does AI editing use credits?', answer: 'Yes. Signed-in AI editing uses 1 credit per image; processing stops with a prompt when your credits run out.' }]
 
 export const metadata: Metadata = {
   title: 'AI Image Editor Online',
