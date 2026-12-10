@@ -3,7 +3,7 @@ import { Layout } from "@/components/layout"
 import { WatermarkRemoverEditor } from "@/components/tools/watermark-remover/editor"
 import { ToolContent, toolFaqSchema } from "@/components/seo/tool-content"
 
-const faqs = [{ question: 'Can I remove any watermark?', answer: 'Only remove watermarks from images you own or have permission to edit.' },{ question: 'Can it remove text from images?', answer: 'Yes, paint over text or logos and the AI will try to reconstruct the area.' },{ question: 'Which formats are supported?', answer: 'JPG, PNG, and WEBP images up to 10MB are supported.' },{ question: 'Does this use credits?', answer: 'AI cleanup can use credits depending on your account and plan.' }]
+const faqs = [{ question: 'Can I remove any watermark?', answer: 'Only remove watermarks from images you own or have permission to edit.' },{ question: 'Can it remove text from images?', answer: 'Yes, paint over text or logos and the AI will try to reconstruct the area.' },{ question: 'Which formats are supported?', answer: 'JPG, PNG, and WEBP images up to 10MB are supported.' },{ question: 'Does this use credits?', answer: 'Yes. Signed-in AI cleanup uses 1 credit per image; processing stops with a prompt when your credits run out.' }]
 
 export const metadata: Metadata = {
   title: 'AI Watermark Remover Online',

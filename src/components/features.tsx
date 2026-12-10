@@ -43,6 +43,9 @@ export function Features() {
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
             {t("features_subtitle")}
           </p>
+          <p className="text-sm text-muted-foreground max-w-2xl mx-auto">
+            Signed-in image processing uses 1 credit per image. When your credits run out, processing stops and prompts you to add more credits.
+          </p>
         </div>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">

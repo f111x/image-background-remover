@@ -327,7 +327,7 @@ export function ImageToPDFEditor() {
                       <Check className="w-4 h-4" />
                       <span>
                         {images.length === 1
-                          ? t("single_image_free", "Single image — free to use, no login required")
+                          ? t("single_image_free", "1 image · 1 credit for signed-in processing")
                           : t("multi_image_ready", `Signed in · ${images.length} images will be merged into one PDF`)}
                       </span>
                     </div>
@@ -473,7 +473,7 @@ export function ImageToPDFEditor() {
                 {/* Free notice */}
                 {images.length > 0 && (
                   <p className="text-xs text-center text-muted-foreground">
-                    {t("pdf_free_note", "PDF generation is completely free — no credits, no watermark")}
+                    {t("pdf_free_note", "1 credit per image for signed-in processing; processing stops when credits run out")}
                   </p>
                 )}
               </div>

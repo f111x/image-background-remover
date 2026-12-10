@@ -26,7 +26,7 @@ export function Hero() {
         </h1>
 
         <p className="text-lg md:text-xl text-muted-foreground mb-8 max-w-3xl mx-auto">
-          Create clean cutouts for product listings, profiles, and social posts, then finish your work with simple photo and PDF tools.
+          Create clean cutouts for product listings, profiles, and social posts, then finish your work with simple photo and PDF tools. For signed-in processing, each image uses 1 credit; processing stops with a clear prompt when your credits run out.
         </p>
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-6">

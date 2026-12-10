@@ -66,9 +66,10 @@ export async function POST(request: NextRequest) {
           const totalCredits = (profileData.credits || 0) + (profileData.rollover_credits || 0)
           if (totalCredits < 1) {
             return NextResponse.json({
-              error: "Insufficient credits. Please purchase more credits.",
+              error: "Insufficient credits. Processing stopped: 1 credit is required per image. Please add credits to continue.",
               code: "INSUFFICIENT_CREDITS",
-              available: totalCredits
+              available: totalCredits,
+              required: 1
             }, { status: 402 })
           }
           creditsInfo = {
@@ -84,9 +85,10 @@ export async function POST(request: NextRequest) {
         const raw = Array.isArray(creditsData) ? creditsData[0] : creditsData
         if (!raw || !raw.success || raw.total_credits < 1) {
           return NextResponse.json({
-            error: "Insufficient credits. Please purchase more credits.",
+            error: "Insufficient credits. Processing stopped: 1 credit is required per image. Please add credits to continue.",
             code: "INSUFFICIENT_CREDITS",
-            available: raw?.total_credits || 0
+            available: raw?.total_credits || 0,
+            required: 1
           }, { status: 402 })
         }
         creditsInfo = raw

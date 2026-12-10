@@ -3,7 +3,7 @@ import { Layout } from "@/components/layout"
 import { ImageToPDFEditor } from "@/components/tools/image-to-pdf/editor"
 import { ToolContent, toolFaqSchema } from "@/components/seo/tool-content"
 
-const faqs = [{ question: 'Is Image to PDF free?', answer: 'Yes, this converter is designed as a free tool.' },{ question: 'Can I convert JPG to PDF?', answer: 'Yes, JPG, PNG, WEBP, and GIF files are supported.' },{ question: 'Can I customize the PDF layout?', answer: 'Yes, choose page size, orientation, images per page, fit mode, and margins.' },{ question: 'Do I need to log in?', answer: 'Single-image conversion is free; some advanced multi-image workflows may require login.' }]
+const faqs = [{ question: 'Is Image to PDF free?', answer: 'Yes, this converter is designed as a free tool.' },{ question: 'Can I convert JPG to PDF?', answer: 'Yes, JPG, PNG, WEBP, and GIF files are supported.' },{ question: 'Can I customize the PDF layout?', answer: 'Yes, choose page size, orientation, images per page, fit mode, and margins.' },{ question: 'How are credits counted?', answer: 'Image-to-PDF conversion uses 1 credit per image for signed-in processing. Processing stops with a prompt when your credits run out.' }]
 
 export const metadata: Metadata = {
   title: 'free ai image to editable pdf converter online',
@@ -26,7 +26,7 @@ export default function Page() {
         title='How to convert images to PDF'
         description='Free AI image to editable PDF converter online means you can turn JPG, PNG, WEBP, or GIF images into an editable PDF without installing software. Upload one or more images, choose page size, orientation, images per page, fit mode, and margins, then generate and download your PDF for free in seconds.'
         steps={['Upload one or more images', 'Choose PDF size and layout', 'Generate and download your PDF']}
-        benefits={['Free image to PDF conversion', 'Supports common image formats', 'Custom page size, orientation, layout, and margins', 'Great traffic entry point with no credits required']}
+        benefits={['Free image to PDF conversion', 'Supports common image formats', 'Custom page size, orientation, layout, and margins', '1 credit per image for signed-in processing']}
         useCases={['Documents and receipts', 'School or office files', 'Product catalogs', 'Combining multiple images into one PDF']}
         faqs={faqs}
       />
