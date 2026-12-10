@@ -9,8 +9,11 @@ import { SignInDialog } from "./sign-in-dialog"
 import { useLanguage } from "@/lib/i18n"
 import { useSupabaseUser } from "@/hooks/use-supabase-user"
 import { track } from "@vercel/analytics"
+import { trackToolExport, trackToolResult, trackToolUse } from "@/lib/analytics"
 
-export function BackgroundRemoverEditor() {
+type BackgroundRemoverPage = "home" | "background-remover"
+
+export function BackgroundRemoverEditor({ page }: { page: BackgroundRemoverPage }) {
   const { user, loading } = useSupabaseUser()
   const [showSignIn, setShowSignIn] = useState(false)
   const [uploadedImage, setUploadedImage] = useState<string | null>(null)
@@ -92,6 +95,7 @@ export function BackgroundRemoverEditor() {
       const formData = new FormData()
       formData.append("image_file", file)
 
+      trackToolUse("background-remover", { page })
       const response = await fetch("/api/remove-bg", {
         method: "POST",
         body: formData,
@@ -116,10 +120,23 @@ export function BackgroundRemoverEditor() {
         throw new Error(errorMsg)
       }
 
+      const contentType = response.headers.get("content-type")?.toLowerCase() || ""
+      if (!contentType.startsWith("image/")) {
+        throw new Error(t("error_processing"))
+      }
+
       const blob = await response.blob()
+      if (blob.size === 0) {
+        throw new Error(t("error_processing"))
+      }
+
       const resultUrl = URL.createObjectURL(blob)
       setResultImage(resultUrl)
       track("background_remover_success")
+      trackToolResult("background-remover", {
+        page,
+        status: response.headers.get("X-Is-Guest") === "true" ? "watermarked" : "ready",
+      })
       
       const creditsRemaining = response.headers.get("X-Credits-Remaining")
       if (creditsRemaining) {
@@ -141,6 +158,7 @@ export function BackgroundRemoverEditor() {
   const handleDownload = () => {
     if (!resultImage) return
     track("background_remover_download")
+    trackToolExport("background-remover", { page })
     const link = document.createElement("a")
     link.href = resultImage
     link.download = `background-removed-${Date.now()}.png`
@@ -162,10 +180,11 @@ export function BackgroundRemoverEditor() {
         <div className="container mx-auto max-w-6xl">
           <div className="text-center mb-12">
             <span className="text-primary font-semibold text-sm uppercase tracking-wide">{t("bg_editor_section")}</span>
-            <h1 className="text-4xl md:text-5xl font-bold mt-2 mb-4">{t("bg_editor_title")}</h1>
-            <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-              {t("editor_removebg_subtitle")}
+            <h2 className="text-4xl md:text-5xl font-bold mt-2 mb-4">{t("bg_editor_title")}</h2>
+            <p className="text-muted-foreground text-lg font-normal max-w-2xl mx-auto">
+              {t("bg_editor_subtitle")}
             </p>
+            <h3 className="text-2xl md:text-3xl font-bold mt-6 mb-3">{t("upload_to_start")}</h3>
           </div>
 
           {/* Credits / Guest Notice Display */}
@@ -181,7 +200,7 @@ export function BackgroundRemoverEditor() {
               </div>
             ) : !loading && !user ? (
               <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-purple-500/20 text-purple-300 text-sm">
-                <span>👋 Guest Mode — No login required to try · <button onClick={() => setShowSignIn(true)} className="underline hover:text-purple-200">{t("login")} to use credits</button></span>
+                <span>👋 Try 1 image without registering · <button onClick={() => setShowSignIn(true)} className="underline hover:text-purple-200">{t("login")} to get 2 free credits</button></span>
               </div>
             ) : null}
           </div>

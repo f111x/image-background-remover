@@ -2,14 +2,18 @@
 
 import type React from "react"
 import { useState, useRef, useEffect, useCallback } from "react"
+import { usePathname } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import { Upload, ImageIcon, Download, Loader2, Coins, Eraser, Undo, Trash2, ZoomIn, ZoomOut } from "lucide-react"
 import { SignInDialog } from "@/components/sign-in-dialog"
 import { useLanguage } from "@/lib/i18n"
 import { useSupabaseUser } from "@/hooks/use-supabase-user"
+import { trackToolExport, trackToolResult, trackToolUse } from "@/lib/analytics"
 
 export function WatermarkRemoverEditor() {
+  const pathname = usePathname()
+  const isHome = pathname === "/"
   const { user, loading } = useSupabaseUser()
   const [showSignIn, setShowSignIn] = useState(false)
   const [uploadedImage, setUploadedImage] = useState<string | null>(null)
@@ -367,6 +371,10 @@ export function WatermarkRemoverEditor() {
       formData.append("image_file", imageFile)
       formData.append("mask_file", maskFile)
 
+      if (isHome) {
+        trackToolUse("watermark-remover")
+      }
+
       const response = await fetch("/api/watermark-remove", {
         method: "POST",
         body: formData,
@@ -393,6 +401,9 @@ export function WatermarkRemoverEditor() {
       
       if (data.success && data.imageUrl) {
         setResultImage(data.imageUrl)
+        if (isHome) {
+          trackToolResult("watermark-remover")
+        }
         
         if (data.creditsRemaining !== "guest") {
           setCredits(data.creditsRemaining)
@@ -409,6 +420,9 @@ export function WatermarkRemoverEditor() {
 
   const handleDownload = () => {
     if (!resultImage) return
+    if (isHome) {
+      trackToolExport("watermark-remover")
+    }
     const link = document.createElement("a")
     link.href = resultImage
     link.download = `watermark-removed-${Date.now()}.png`

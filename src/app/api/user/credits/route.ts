@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server"
 import { getCurrentUser } from "@/lib/supabase/auth-helpers"
+import { reportSiteEvent } from "@/lib/analytics"
 
 export async function GET() {
   try {
@@ -32,6 +33,11 @@ export async function GET() {
       if (insertError) {
         return NextResponse.json({ error: "Failed to create profile" }, { status: 500 })
       }
+
+      reportSiteEvent("credit_balance_changed", {
+        reason: "initial_credits",
+        credits: 2,
+      })
 
       return NextResponse.json({
         credits: 2,

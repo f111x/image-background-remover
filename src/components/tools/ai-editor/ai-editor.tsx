@@ -2,12 +2,14 @@
 
 import type React from "react"
 import { useState, useEffect } from "react"
+import { usePathname } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import { Upload, ImageIcon, Download, Loader2, Coins, LogIn, X, Plus, Sparkles } from "lucide-react"
 import { SignInDialog } from "@/components/sign-in-dialog"
 import { useLanguage } from "@/lib/i18n"
 import { useSupabaseUser } from "@/hooks/use-supabase-user"
+import { trackToolExport, trackToolResult, trackToolUse } from "@/lib/analytics"
 
 interface GeneratedImage {
   url: string
@@ -16,6 +18,8 @@ interface GeneratedImage {
 }
 
 export function AIEditor() {
+  const pathname = usePathname()
+  const isHome = pathname === "/"
   const { user, loading } = useSupabaseUser()
   const [showSignIn, setShowSignIn] = useState(false)
   const [mainImage, setMainImage] = useState<string | null>(null)
@@ -122,6 +126,10 @@ export function AIEditor() {
     setIsGenerating(true)
     setError(null)
 
+    if (isHome && mainImageFile) {
+      trackToolUse("ai-editor")
+    }
+
     try {
       const response = await fetch("/api/generate", {
         method: "POST",
@@ -146,11 +154,15 @@ export function AIEditor() {
           return
         }
         if (data.code === "INSUFFICIENT_CREDITS") {
-          setError(`${t("error_insufficient")} (Required: 2 credits)`)
+          setError(`${t("error_insufficient")} (Required: 3 credits)`)
           setIsGenerating(false)
           return
         }
         throw new Error(data.error || t("error_processing"))
+      }
+
+      if (!data.imageUrl) {
+        throw new Error(t("error_processing"))
       }
 
       // Add generated image to gallery
@@ -158,6 +170,10 @@ export function AIEditor() {
         { url: data.imageUrl, prompt: prompt.trim(), timestamp: Date.now() },
         ...generatedImages
       ])
+
+      if (isHome && mainImageFile) {
+        trackToolResult("ai-editor")
+      }
 
       // Update credits
       if (data.creditsRemaining) {
@@ -180,6 +196,9 @@ export function AIEditor() {
   }
 
   const handleDownload = async (imageUrl: string, filename?: string) => {
+    if (isHome) {
+      trackToolExport("ai-editor")
+    }
     try {
       const response = await fetch(imageUrl)
       const blob = await response.blob()
@@ -221,11 +240,11 @@ export function AIEditor() {
                   : "bg-red-500/20 text-red-400"
               }`}>
                 <Coins className="w-4 h-4" />
-                <span>{credits} credits available (2 credits/generation)</span>
+                <span>{credits} credits available (3 credits/generation)</span>
               </div>
             ) : !loading && !user ? (
               <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-purple-500/20 text-purple-300 text-sm">
-                <span>👋 Guest Mode — No login required to try · <button onClick={() => setShowSignIn(true)} className="underline hover:text-purple-200">{t("login")} to use credits</button></span>
+                <span>👋 Try without registering · <button onClick={() => setShowSignIn(true)} className="underline hover:text-purple-200">{t("login")} to get 2 free credits</button></span>
               </div>
             ) : null}
           </div>
