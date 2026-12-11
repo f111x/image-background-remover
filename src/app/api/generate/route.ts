@@ -98,10 +98,10 @@ export async function POST(request: NextRequest) {
           const totalCredits = (profileData.credits || 0) + (profileData.rollover_credits || 0)
           if (totalCredits < 2) {
             return NextResponse.json({
-              error: "Insufficient credits. Please purchase more credits.",
+              error: "You have no credits left. Each image uses 1 credit; processing has stopped. Please sign in or choose a plan to continue.",
               code: "INSUFFICIENT_CREDITS",
               available: totalCredits,
-              required: 2
+              required: 1
             }, { status: 402 })
           }
           creditsInfo = {
@@ -234,7 +234,7 @@ export async function POST(request: NextRequest) {
       const { data: deductData, error: deductError } = await supabase
         .rpc("deduct_credits", {
           p_user_id: userId,
-          p_credits: 2,
+          p_credits: 1,
           p_source: isSubscriber ? "subscription" : "one-time"
         })
 
@@ -249,7 +249,7 @@ export async function POST(request: NextRequest) {
       try {
         await supabase.from("usage_history").insert({
           user_id: userId,
-          credits_used: isGuest ? 0 : 2,
+          credits_used: isGuest ? 0 : 1,
           source: isSubscriber ? "subscription" : (isGuest ? "guest" : "one-time"),
           status: "success",
         })

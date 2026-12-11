@@ -112,7 +112,7 @@ export function BackgroundRemoverEditor({ page }: { page: BackgroundRemoverPage 
           return
         }
         if (data.code === "INSUFFICIENT_CREDITS") {
-          setError(t("error_insufficient"))
+          setError("You have no credits left. Each image uses 1 credit; processing has stopped. Please sign in or choose a plan to continue.")
           setIsProcessing(false)
           return
         }
@@ -200,7 +200,7 @@ export function BackgroundRemoverEditor({ page }: { page: BackgroundRemoverPage 
               </div>
             ) : !loading && !user ? (
               <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-purple-500/20 text-purple-300 text-sm">
-                <span>👋 Try 1 image without registering · <button onClick={() => setShowSignIn(true)} className="underline hover:text-purple-200">{t("login")} to get 2 free credits</button></span>
+                <span>👋 Each image uses 1 credit · <button onClick={() => setShowSignIn(true)} className="underline hover:text-purple-200">{t("login")} to use your account balance</button></span>
               </div>
             ) : null}
           </div>
