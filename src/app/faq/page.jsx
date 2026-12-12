@@ -128,6 +128,16 @@ export default function FAQPage() {
             </div>
           </div>
 
+          {/* Guide */}
+          <div className="mt-8 text-center">
+            <a
+              href="/blog/how-to-remove-watermark-from-image"
+              className="text-purple-100 hover:text-white hover:underline transition-colors"
+            >
+              Read the watermark removal tutorial
+            </a>
+          </div>
+
           {/* CTA */}
           <div className="mt-8 text-center">
             <p className="text-purple-200 mb-4">{t("faq_other_questions")}</p>

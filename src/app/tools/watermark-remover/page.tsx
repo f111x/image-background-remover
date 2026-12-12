@@ -26,6 +26,11 @@ export default function Page() {
         faqs={faqs}
         disclaimer='Only remove watermarks from images you own or have permission to edit.'
       />
+      <div className="container mx-auto max-w-3xl px-4 pb-12 text-center">
+        <a href="/blog/how-to-remove-watermark-from-image" className="text-purple-600 hover:underline">
+          Learn how to remove watermark from photo
+        </a>
+      </div>
     </Layout>
   )
 }

@@ -17,6 +17,11 @@ export default function Page() {
     <Layout>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(toolFaqSchema(faqs)) }} />
       <LandingPage title='AI Watermark Remover Online' description='Remove watermarks, text, logos, and unwanted objects from images you own or can edit.' ctaHref='/tools/watermark-remover' ctaLabel='Open Watermark Remover' steps={['Upload your image', 'Mark the watermark or unwanted object', 'Generate a cleaned image']} benefits={['AI-powered inpainting', 'Remove watermarks, text, logos, and objects', 'Browser-based workflow', 'Useful for images you own or can edit']} useCases={['Cleaning draft images', 'Removing unwanted text', 'Fixing product or social images', 'Object cleanup']} faqs={faqs} disclaimer='Only remove watermarks from images you own or have permission to edit.' />
+      <div className="container mx-auto max-w-3xl px-4 pb-12 text-center">
+        <a href="/blog/how-to-remove-watermark-from-image" className="text-purple-600 hover:underline">
+          Read the guide on how to remove watermark from photo
+        </a>
+      </div>
     </Layout>
   )
 }
