@@ -68,7 +68,6 @@ export default function Page() {
               <div>
                 <h3 className="text-lg font-semibold">How do you remove a watermark from an image for free?</h3>
                 <p className="text-muted-foreground">You can crop an edge mark with an image editor or use the site's free allowance for AI cleanup. The free allowance is for personal use only; check the current <Link href="/pricing" className="text-purple-600 hover:underline">pricing and credit information</Link> before processing an image.</p>
-              </p>
               </div>
               <div>
                 <h3 className="text-lg font-semibold">Will image quality decrease after removing a watermark?</h3>
