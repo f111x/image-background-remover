@@ -79,7 +79,7 @@ export default function Page() {
               </div>
               <div>
                 <h3 className="text-lg font-semibold">Can you use a photo commercially after removing a watermark?</h3>
-                <p className="text-muted-foreground">Only when you own the necessary rights and have permission for the intended commercial use. Removing a watermark does not grant those rights. The site's free allowance is for personal use only; a paid plan may be required for commercial work.</a>
+                <p className="text-muted-foreground">Only when you own the necessary rights and have permission for the intended commercial use. Removing a watermark does not grant those rights. The site's free allowance is for personal use only; a paid plan may be required for commercial work.</p>
               </div>
             </div>
 
