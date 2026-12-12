@@ -35,7 +35,7 @@ export function SignInDialog({ isOpen, onClose }: SignInDialogProps) {
       >
         <div className="text-center mb-6">
           <h2 className="text-2xl font-bold mb-2 text-gray-900 dark:text-white">Sign In</h2>
-          <p className="text-gray-600 dark:text-gray-400">Sign in to get 2 free credits. Each background-removal image uses 1 credit; when both credits are used, further background-removal processing stops until you buy more credits.</p>
+          <p className="text-gray-600 dark:text-gray-400">Sign in to use your account balance. Each background-removal image uses 1 credit. When your balance runs out, processing stops and we prompt you to choose a plan.</p>
         </div>
 
         <div className="space-y-4">
