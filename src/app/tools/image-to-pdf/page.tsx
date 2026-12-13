@@ -74,7 +74,7 @@ export default function Page() {
         </div>
       </section>
 
-      <ImageToPDFEditor />
+      <ImageToPDFEditor page="image-to-pdf" />
 
       <section className="px-4 py-16 bg-white">
         <div className="container mx-auto max-w-5xl space-y-16">

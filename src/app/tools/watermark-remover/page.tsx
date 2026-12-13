@@ -16,7 +16,7 @@ export default function Page() {
   return (
     <Layout>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(toolFaqSchema(faqs)) }} />
-      <WatermarkRemoverEditor />
+      <WatermarkRemoverEditor page="watermark-remover" />
       <ToolContent
         title='How to remove watermarks from images'
         description='Remove watermarks, text, logos, and unwanted objects from images with AI-powered inpainting.'

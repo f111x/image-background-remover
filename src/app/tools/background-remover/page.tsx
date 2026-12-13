@@ -24,7 +24,7 @@ export default function Page() {
           </p>
         </div>
       </section>
-      <BackgroundRemoverEditor />
+      <BackgroundRemoverEditor page="background-remover" />
       <ToolContent
         title='How to remove background from an image'
         description='Remove image backgrounds automatically with AI. Upload JPG, PNG, or WEBP images and download transparent PNG files in seconds.'
