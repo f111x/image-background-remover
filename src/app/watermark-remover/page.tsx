@@ -21,6 +21,9 @@ export default function Page() {
         <a href="/blog/how-to-remove-watermark-from-image" className="text-purple-600 hover:underline">
           Read the guide on how to remove watermark from photo
         </a>
+        <a href="/tools/watermark-remover" className="ml-3 underline underline-offset-4">
+          watermark remover
+        </a>
       </div>
     </Layout>
   )

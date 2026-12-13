@@ -30,25 +30,44 @@ export default function Page() {
               <li className="flex gap-3"><span className="text-purple-500 font-bold">4.</span><span>Generate the cleaned result, zoom in on the repaired area, and compare it with the original before downloading.</span></li>
             </ol>
 
-            <h2 className="text-2xl font-bold pt-6">Choose the right removal method</h2>
+            <h2 className="text-2xl font-bold pt-6">Choose the right removal method by watermark type</h2>
             <div className="space-y-4">
               <div>
-                <h3 className="text-lg font-semibold">AI watermark removal</h3>
-                <p className="text-muted-foreground">Use AI inpainting for a watermark or text that sits on a textured background, such as grass, fabric, hair, or reflections. The tool estimates what was behind the marked area, so subtle patterns may not be reconstructed exactly.</p>
+                <h3 className="text-lg font-semibold">Corner text</h3>
+                <p className="text-muted-foreground">For small text in a corner, crop or trim the edge if that does not damage the composition. Otherwise, use AI inpainting or an image editor's repair tool to reconstruct the background.</p>
               </div>
               <div>
-                <h3 className="text-lg font-semibold">Image repair</h3>
-                <p className="text-muted-foreground">Use an image editor's repair or clone tool when the background is simple and you can copy matching pixels from nearby. Match the texture, lighting, and sharpness instead of simply blurring the area, which can leave an obvious patch.</p>
+                <h3 className="text-lg font-semibold">Logo or opaque graphic</h3>
+                <p className="text-muted-foreground">To remove logo from image, mark the complete logo and use AI cleanup when the background has texture. Clone or repair nearby matching pixels for a flat background, and keep the mask away from faces, labels, or other essential details.</p>
               </div>
               <div>
-                <h3 className="text-lg font-semibold">Crop or trim edge lettering</h3>
-                <p className="text-muted-foreground">If the watermark sits in a corner or along an edge, crop the image just enough to exclude the lettering. Check the new composition and make sure the crop does not cut off the subject or reduce the image below its required size.</p>
+                <h3 className="text-lg font-semibold">Timestamp</h3>
+                <p className="text-muted-foreground">To remove timestamp from photo, use a tight selection over the digits and date. Cropping works when the timestamp is at an edge; AI inpainting or pixel repair is more useful when the timestamp overlaps the scene.</p>
               </div>
               <div>
-                <h3 className="text-lg font-semibold">Retake the photo</h3>
-                <p className="text-muted-foreground">When the watermark is baked into a product shot, social post, or screen capture, use a new camera angle, lighting setup, or source file. Retaking the image preserves more detail than trying to reconstruct a large area.</p>
+                <h3 className="text-lg font-semibold">Repeated or platform watermark</h3>
+                <p className="text-muted-foreground">AI cleanup is suitable only for a small selected area. A repeated platform watermark across the frame may require the original unwatermarked export, a new capture, or another authorized source rather than extensive inpainting.</p>
               </div>
             </div>
+
+            <h2 className="text-2xl font-bold pt-6">How to use the free allowance and when to sign in</h2>
+            <p className="text-muted-foreground">You can try the site's free watermark-removal allowance when you have an eligible image to clean up. Sign in when the tool asks for an account, when you want to use your account balance, or when you need access to the account's available processing credits. For a how to remove watermark from image workflow on the site's Watermark Remover, upload one image, paint over the unwanted area, generate the repaired version, and download the result. Account and credit availability are shown by the tool itself, so check the current access state there before processing a batch of images.</p>
+
+            <h2 className="text-2xl font-bold pt-6">Four cases that cannot be removed cleanly</h2>
+            <ol className="space-y-4 list-decimal pl-5">
+              <li><strong>The mark covers important subject detail.</strong> Ask the rights holder for a clean source or retake the photo; editing could permanently distort faces, product labels, or evidence.</li>
+              <li><strong>The mark is over complex texture.</strong> Request the original file, use a different angle, or ask the creator for an unwatermarked version because AI may miss repeating patterns.</li>
+              <li><strong>The watermark is repeated across the entire image.</strong> Re-capture or download an authorized clean export instead of masking many separate areas.</li>
+              <li><strong>The source is low resolution or heavily compressed.</strong> Obtain the original high-resolution image or crop to an edge mark; enlarging a small source usually exposes blur and artifacts.</li>
+            </ol>
+
+            <h2 className="text-2xl font-bold pt-6">Image quality and edge checklist</h2>
+            <ul className="space-y-3 list-disc pl-5">
+              <li>Compare the result at full size and zoom into every edge of the repaired area.</li>
+              <li>Check for blurred patches, color shifts, repeated texture, halos, and broken lines or patterns.</li>
+              <li>Use the highest-quality original and make the smallest practical mask without leaving parts of the watermark visible.</li>
+              <li>Review the subject, crop, resolution, and file format before downloading or publishing.</li>
+            </ul>
 
             <h2 className="text-2xl font-bold pt-6">Copyright watermarks and authorization</h2>
             <p className="text-muted-foreground">A visible copyright watermark may be the only record of the creator or licensor. It should not be removed from material you do not own or have permission to edit, and removing it does not transfer copyright. Get written authorization or a license that explicitly allows the modification before editing.</p>
@@ -67,7 +86,7 @@ export default function Page() {
               </div>
               <div>
                 <h3 className="text-lg font-semibold">How do you remove a watermark from an image for free?</h3>
-                <p className="text-muted-foreground">You can crop an edge mark with an image editor or use the site's free allowance for AI cleanup. The free allowance is for personal use only; check the current <Link href="/pricing" className="text-purple-600 hover:underline">pricing and credit information</Link> before processing an image.</p>
+                <p className="text-muted-foreground">You can crop an edge mark with an image editor or use the site's free allowance for AI cleanup. Check the current account and credit information shown by the tool before processing an image.</p>
               </div>
               <div>
                 <h3 className="text-lg font-semibold">Will image quality decrease after removing a watermark?</h3>
@@ -79,21 +98,28 @@ export default function Page() {
               </div>
               <div>
                 <h3 className="text-lg font-semibold">Can you use a photo commercially after removing a watermark?</h3>
-                <p className="text-muted-foreground">Only when you own the necessary rights and have permission for the intended commercial use. Removing a watermark does not grant those rights. The site's free allowance is for personal use only; a paid plan may be required for commercial work.</p>
+                <p className="text-muted-foreground">Only when you own the necessary rights and have permission for the intended commercial use. Removing a watermark does not grant those rights.</p>
+              </div>
+              <div>
+                <h3 className="text-lg font-semibold">免费去水印在电脑上怎么做</h3>
+                <p className="text-muted-foreground">在电脑浏览器打开本站 Watermark Remover，上传 JPG、PNG 或 WEBP 图片，用画笔涂抹要去掉的文字、logo 或时间戳，等待 AI 重建被覆盖的背景，预览边缘和画质后下载结果。</p>
               </div>
             </div>
 
             <h2 className="text-2xl font-bold pt-6">Free allowance and commercial use</h2>
-            <p className="text-muted-foreground">The free allowance is for personal use only. Review the current <Link href="/pricing" className="text-purple-600 hover:underline">pricing and credit information</Link> before using edited images for business or commercial work.</p>
+            <p className="text-muted-foreground">The free allowance is for personal use only. Review the current account and credit information shown by the tool before using edited images for business or commercial work.</p>
 
             <h2 className="text-2xl font-bold pt-6">Related ImageTools</h2>
             <div className="flex flex-wrap gap-3">
               <Link className="rounded-full border px-4 py-2 text-sm" href="/tools/background-remover">Background Remover</Link>
-              <Link className="rounded-full border px-4 py-2 text-sm" href="/tools/watermark-remover">Watermark Remover</Link>
+              <Link className="rounded-full border px-4 py-2 text-sm" href="/tools/watermark-remover">watermark remover</Link>
               <Link className="rounded-full border px-4 py-2 text-sm" href="/tools/ai-editor">AI Image Editor</Link>
               <Link className="rounded-full border px-4 py-2 text-sm" href="/tools/image-to-pdf">Image to PDF</Link>
             </div>
             <p className="text-muted-foreground mt-4">Need general answers about usage, credits, or account access? Visit the <Link href="/faq" className="text-purple-600 hover:underline">ImageTools FAQ</Link>.</p>
+
+            <h2 className="text-2xl font-bold pt-6">Remove a watermark with Watermark Remover</h2>
+            <p className="text-muted-foreground">Use the site's <Link href="/tools/watermark-remover" className="text-purple-600 hover:underline">Watermark Remover tool</Link>: upload your image, paint over the watermark area, let AI reconstruct the covered background, inspect the result, and download the cleaned image.</p>
           </section>
         </div>
       </article>
