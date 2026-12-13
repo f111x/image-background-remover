@@ -1,8 +1,16 @@
 {
   "analyticsTags": {
+    "ga4": "G-7ZDD46X7JL",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "imagetoolss.com"
     }
-  }
+  },
+  "routes": [
+    {
+      "path": "/blog/how-to-remove-watermark-from-image",
+      "title": "How to Remove a Watermark from a Photo (Free Online)",
+      "description": "Remove a watermark from a photo online: mark the area, let AI rebuild the background, compare and download. Works on corner text, logos and timestamps."
+    }
+  ]
 }

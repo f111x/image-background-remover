@@ -66,7 +66,7 @@ export async function POST(request: NextRequest) {
           const totalCredits = (profileData.credits || 0) + (profileData.rollover_credits || 0)
           if (totalCredits < 1) {
             return NextResponse.json({
-              error: "Insufficient credits. Please purchase more credits.",
+              error: "You have no credits left. Each image uses 1 credit; processing has stopped. Please sign in or choose a plan to continue.",
               code: "INSUFFICIENT_CREDITS",
               available: totalCredits
             }, { status: 402 })

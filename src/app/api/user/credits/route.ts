@@ -13,7 +13,7 @@ export async function GET() {
     const userId = user.id
     const supabase = await import("@/lib/supabase/server").then(m => m.createClient())
 
-    // Check if user profile exists, if not create with 2 free credits
+    // Check if user profile exists, if not create with the standard free allowance
     const { data: profile, error: profileError } = await supabase
       .from("profiles")
       .select("credits, total_credits, is_subscriber, rollover_credits")

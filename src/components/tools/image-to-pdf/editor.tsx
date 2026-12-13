@@ -327,7 +327,7 @@ export function ImageToPDFEditor() {
                       <Check className="w-4 h-4" />
                       <span>
                         {images.length === 1
-                          ? t("single_image_free", "Single image — free to use, no login required")
+                          ? t("single_image_free", "Single image — each image uses 1 credit")
                           : t("multi_image_ready", `Signed in · ${images.length} images will be merged into one PDF`)}
                       </span>
                     </div>
