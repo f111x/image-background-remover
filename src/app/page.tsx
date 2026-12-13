@@ -33,12 +33,32 @@ export default function Home() {
       <Hero />
       <Features />
       <section className="px-4 pb-20 text-center">
-        <Link
-          href="/tools/image-to-pdf"
-          className="underline underline-offset-4 hover:text-foreground"
-        >
-          Convert images to PDF
-        </Link>
+        <div className="flex flex-wrap items-center justify-center gap-4">
+          <Link
+            href="/tools/image-to-pdf"
+            className="underline underline-offset-4 hover:text-foreground"
+          >
+            Convert images to PDF
+          </Link>
+          <Link
+            href="/tools/background-remover"
+            className="underline underline-offset-4 hover:text-foreground"
+          >
+            background remover
+          </Link>
+          <Link
+            href="/tools/watermark-remover"
+            className="underline underline-offset-4 hover:text-foreground"
+          >
+            watermark remover
+          </Link>
+          <Link
+            href="/tools/ai-editor"
+            className="underline underline-offset-4 hover:text-foreground"
+          >
+            ai editor
+          </Link>
+        </div>
       </section>
       <BackgroundRemoverEditor page="home" />
       <UseCases />

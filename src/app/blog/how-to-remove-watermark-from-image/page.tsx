@@ -112,7 +112,7 @@ export default function Page() {
             <h2 className="text-2xl font-bold pt-6">Related ImageTools</h2>
             <div className="flex flex-wrap gap-3">
               <Link className="rounded-full border px-4 py-2 text-sm" href="/tools/background-remover">Background Remover</Link>
-              <Link className="rounded-full border px-4 py-2 text-sm" href="/tools/watermark-remover">Watermark Remover</Link>
+              <Link className="rounded-full border px-4 py-2 text-sm" href="/tools/watermark-remover">watermark remover</Link>
               <Link className="rounded-full border px-4 py-2 text-sm" href="/tools/ai-editor">AI Image Editor</Link>
               <Link className="rounded-full border px-4 py-2 text-sm" href="/tools/image-to-pdf">Image to PDF</Link>
             </div>
