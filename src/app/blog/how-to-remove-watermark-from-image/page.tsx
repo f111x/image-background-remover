@@ -4,8 +4,8 @@ import { Layout } from "@/components/layout"
 import { Button } from "@/components/ui/button"
 
 export const metadata: Metadata = {
-  title: 'How to Remove Watermark from Photo: Practical Guide',
-  description: 'Learn how to remove watermark from photo with AI inpainting, image repair, cropping, or a new photo.',
+  title: 'How to Remove Watermark from Photo | imagetoolss.com',
+  description: 'Remove watermarks from photos free online with AI. Follow step-by-step methods to mark the area, rebuild the background, and download your image.',
   alternates: { canonical: '/blog/how-to-remove-watermark-from-image' },
 }
 
