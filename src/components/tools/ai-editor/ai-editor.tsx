@@ -20,6 +20,7 @@ interface GeneratedImage {
 export function AIEditor() {
   const pathname = usePathname()
   const isHome = pathname === "/"
+  const page = "/tools/ai-editor"
   const { user, loading } = useSupabaseUser()
   const [showSignIn, setShowSignIn] = useState(false)
   const [mainImage, setMainImage] = useState<string | null>(null)
@@ -127,7 +128,7 @@ export function AIEditor() {
     setError(null)
 
     if (isHome && mainImageFile) {
-      trackToolUse("ai-editor")
+      trackToolUse("ai-editor", { page })
     }
 
     try {
@@ -172,7 +173,7 @@ export function AIEditor() {
       ])
 
       if (isHome && mainImageFile) {
-        trackToolResult("ai-editor")
+        trackToolResult("ai-editor", { page })
       }
 
       // Update credits
@@ -197,7 +198,7 @@ export function AIEditor() {
 
   const handleDownload = async (imageUrl: string, filename?: string) => {
     if (isHome) {
-      trackToolExport("ai-editor")
+      trackToolExport("ai-editor", { page })
     }
     try {
       const response = await fetch(imageUrl)
