@@ -60,9 +60,9 @@ export default function Page() {
             </Button>
           </Link>
           <div className="mt-8 flex flex-wrap justify-center gap-4 text-sm text-muted-foreground">
-            <span className="flex items-center gap-2"><CheckCircle className="w-4 h-4 text-green-500" /> Upload first</span>
-            <span className="flex items-center gap-2"><CheckCircle className="w-4 h-4 text-green-500" /> AI background removal</span>
-            <span className="flex items-center gap-2"><CheckCircle className="w-4 h-4 text-green-500" /> White or transparent output</span>
+            <span className="flex items-center gap-2"><CheckCircle className="w-4 h-4 text-green-500" /> Upload your product image</span>
+            <span className="flex items-center gap-2"><CheckCircle className="w-4 h-4 text-green-500" /> Remove the background in one click</span>
+            <span className="flex items-center gap-2"><CheckCircle className="w-4 h-4 text-green-500" /> Export a white or transparent image</span>
           </div>
         </div>
       </section>
@@ -71,7 +71,7 @@ export default function Page() {
         <div className="container mx-auto max-w-5xl space-y-14">
           <div className="max-w-3xl mx-auto text-center">
             <h2 className="text-3xl md:text-4xl font-bold mb-4">How to prepare an Amazon-ready product image</h2>
-            <p className="text-lg text-muted-foreground">Start with a sharp, well-lit source photo. Background removal isolates the product, but the final image must also meet the Amazon product photo requirements for the listing and category.</p>
+            <p className="text-lg text-muted-foreground">Start with a sharp, well-lit source photo. Upload it to the site’s background remover, remove the backdrop in one click, and inspect the isolated product. The final image must also meet the Amazon product photo requirements for the listing and category.</p>
           </div>
 
           <div className="grid md:grid-cols-3 gap-6">
@@ -90,7 +90,7 @@ export default function Page() {
           <div>
             <h2 className="text-2xl font-bold mb-4">Amazon product photo requirements to check</h2>
             <div className="rounded-2xl border p-6 bg-gray-50 space-y-4">
-              <p>For a compliant main image, use a pure white background with no text, logo, border, watermark, or additional props. The product should fill about 85% of the frame—a common Amazon product image requirement—so it remains prominent while the complete item stays visible.</p>
+              <p>For a compliant main image, use a pure white background with no text, logo, border, watermark, or additional props. The product should fill about 85% of the frame—a common Amazon product image requirement—so it remains prominent while the complete item stays visible. Center the item and make sure no part is cropped.</p>
               <p>Amazon requirements can vary by marketplace and category, and some categories have additional rules. Treat these as preparation guidance and verify the current policy for the product category before uploading.</p>
             </div>
           </div>
