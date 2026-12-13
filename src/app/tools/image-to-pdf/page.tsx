@@ -3,6 +3,7 @@ import Link from "next/link"
 import { Layout } from "@/components/layout"
 import { ImageToPDFEditor } from "@/components/tools/image-to-pdf/editor"
 import { toolFaqSchema } from "@/components/seo/tool-content"
+import { FunnelTracker } from "@/components/analytics/funnel-tracker"
 
 const faqs = [
   {
@@ -50,6 +51,7 @@ const listItem = 'flex gap-3 leading-7'
 export default function Page() {
   return (
     <Layout>
+      <FunnelTracker page="tools/image-to-pdf" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(toolFaqSchema(faqs)) }} />
 
       <section className="px-4 pt-16">

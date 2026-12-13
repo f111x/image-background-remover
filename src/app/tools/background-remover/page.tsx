@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import { Layout } from "@/components/layout"
 import { BackgroundRemoverEditor } from "@/components/tools/background-remover/editor"
 import { ToolContent, toolFaqSchema } from "@/components/seo/tool-content"
+import { FunnelTracker } from "@/components/analytics/funnel-tracker"
 
 const faqs = [{ question: 'Can I remove a background for free?', answer: 'Yes, you can try the tool online and use credits for higher-value processing.' },{ question: 'Which formats are supported?', answer: 'JPG, PNG, and WEBP images up to 10MB are supported.' },{ question: 'Can I download transparent PNG files?', answer: 'Yes, background removal results are designed for transparent PNG downloads.' },{ question: 'Are my images stored?', answer: 'Images are processed for the requested edit and should not be used for any other purpose.' }]
 
@@ -15,6 +16,7 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <Layout>
+      <FunnelTracker page="tools/background-remover" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(toolFaqSchema(faqs)) }} />
       <section className="pt-32 pb-16 px-4 bg-gradient-to-b from-background to-secondary/30">
         <div className="container mx-auto max-w-5xl text-center">
