@@ -58,6 +58,12 @@ export default function Home() {
           >
             ai editor
           </Link>
+          <Link
+            href="/blog/how-to-remove-watermark-from-image"
+            className="underline underline-offset-4 hover:text-foreground"
+          >
+            how to remove watermark from photo
+          </Link>
         </div>
       </section>
       <BackgroundRemoverEditor page="home" />

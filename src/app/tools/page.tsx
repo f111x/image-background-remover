@@ -62,6 +62,19 @@ export default function ToolsPage() {
           </div>
         </div>
 
+        <section className="max-w-4xl mx-auto px-6 pb-8 text-center">
+          <p className="text-muted-foreground">
+            Need guidance before editing an image? Read our{' '}
+            <Link
+              href="/blog/how-to-remove-watermark-from-image"
+              className="font-medium text-purple-600 underline underline-offset-4 hover:text-purple-700"
+            >
+              how to remove watermark from photo
+            </Link>{' '}
+            guide.
+          </p>
+        </section>
+
         {/* Tools Grid */}
         <div className="max-w-4xl mx-auto px-6 py-12">
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
