@@ -95,6 +95,7 @@ export function BackgroundRemoverEditor({ page }: { page: BackgroundRemoverPage 
       const formData = new FormData()
       formData.append("image_file", file)
 
+      // Record the use step once per actual submission, immediately before the request.
       trackToolUse("background-remover", { page })
       const response = await fetch("/api/remove-bg", {
         method: "POST",
