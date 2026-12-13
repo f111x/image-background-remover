@@ -4,8 +4,8 @@ import { Layout } from "@/components/layout"
 import { Button } from "@/components/ui/button"
 
 export const metadata: Metadata = {
-  title: 'How to Remove Watermark from Photo Free | imagetoolss.com',
-  description: 'How to remove watermark from photo free online. Mark the area, rebuild the background, and download your cleaned image step by step.',
+  title: 'How to Remove a Watermark from a Photo (Free Online)',
+  description: 'Remove a watermark from a photo online: mark the area, let AI rebuild the background, compare and download. Works on corner text, logos and timestamps.',
   alternates: { canonical: '/blog/how-to-remove-watermark-from-image' },
 }
 
@@ -15,8 +15,8 @@ export default function Page() {
       <article className="pt-32 pb-20 px-4 bg-white">
         <div className="container mx-auto max-w-3xl">
           <Link href="/blog" className="text-sm text-purple-600 hover:underline">ImageTools Blog</Link>
-          <h1 className="text-4xl md:text-5xl font-bold mt-4 mb-6">How to Remove Watermark from Photo</h1>
-          <p className="text-xl text-muted-foreground mb-8">Learn how to remove watermark from photo with practical steps for AI cleanup, image repair, cropping, and retaking an image. You can also use the <Link href="/tools/watermark-remover" className="underline underline-offset-4">online watermark remover</Link> when you own the image or have permission to edit it.</p>
+          <h1 className="text-4xl md:text-5xl font-bold mt-4 mb-6">How to Remove a Watermark from a Photo (Free Online)</h1>
+          <p className="text-xl text-muted-foreground mb-8">Learn how to remove watermark from photo with practical steps for AI cleanup, image repair, cropping, and retaking an image. This how to remove watermark from photo guide explains how to remove watermark from image, how to remove watermark from photo free, and when to choose a safer alternative. You can also use the <Link href="/tools/watermark-remover" className="underline underline-offset-4">online watermark remover</Link> when you own the image or have permission to edit it.</p>
           <Link href='/tools/watermark-remover'><Button className="bg-gradient-to-r from-purple-600 to-pink-600 text-white">Try Watermark Remover</Button></Link>
           <section className="mt-12 space-y-6">
             <h2 className="text-2xl font-bold">Can you remove a watermark from a photo?</h2>
