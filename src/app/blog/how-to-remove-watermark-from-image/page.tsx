@@ -122,6 +122,9 @@ export default function Page() {
               </div>
             </div>
 
+            <h2 className="text-2xl font-bold pt-6">Can I remove a watermark on my phone?</h2>
+            <p className="text-muted-foreground">Yes. Open this site's Watermark Remover in a mobile browser, upload the JPG, PNG, or WEBP image, touch and drag over the watermark with the brush, generate the repaired result, zoom in to inspect the edges, and download it. If the tool asks you to sign in or reports that your free allowance has run out, follow that message before processing another image.</p>
+
             <h2 className="text-2xl font-bold pt-6">Free allowance and commercial use</h2>
             <p className="text-muted-foreground">The free allowance is for personal use only. Review the current account and credit information shown by the tool before using edited images for business or commercial work.</p>
 
