@@ -4,7 +4,7 @@ import { Layout } from "@/components/layout"
 import { LandingPage } from "@/components/seo/landing-page"
 import { toolFaqSchema } from "@/components/seo/tool-content"
 import { BackgroundRemoverEditor } from "@/components/tools/background-remover/editor"
-import { FunnelVisitTracker } from "@/components/analytics/funnel-visit-tracker"
+import { FunnelTracker } from "@/components/analytics/funnel-tracker"
 
 const faqs = [
   { question: "Can I remove backgrounds online?", answer: "Yes. Upload a JPG, PNG, or WEBP image and use the editor to create a transparent PNG." },
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <Layout>
-      <FunnelVisitTracker page="background-remover" />
+      <FunnelTracker page="background-remover" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(toolFaqSchema(faqs)) }} />
       <LandingPage
         title="Remove image background online"

@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import { Layout } from "@/components/layout"
 import { WatermarkRemoverEditor } from "@/components/tools/watermark-remover/editor"
 import { ToolContent, toolFaqSchema } from "@/components/seo/tool-content"
+import { FunnelTracker } from "@/components/analytics/funnel-tracker"
 
 const faqs = [{ question: 'Can I remove any watermark?', answer: 'Only remove watermarks from images you own or have permission to edit.' },{ question: 'Can it remove text from images?', answer: 'Yes, paint over text or logos and the AI will try to reconstruct the area.' },{ question: 'Which formats are supported?', answer: 'JPG, PNG, and WEBP images up to 10MB are supported.' },{ question: 'Does this use credits?', answer: 'AI cleanup can use credits depending on your account and plan.' }]
 
@@ -15,6 +16,7 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <Layout>
+      <FunnelTracker page="tools/watermark-remover" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(toolFaqSchema(faqs)) }} />
       <WatermarkRemoverEditor page="watermark-remover" />
       <ToolContent
