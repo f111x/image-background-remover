@@ -38,7 +38,14 @@ export default function Page() {
             >
               background remover
             </a>{' '}
-            tool.
+            tool. For step-by-step editing guidance, see our{' '}
+            <a
+              href="/blog/how-to-remove-watermark-from-image"
+              className="font-medium text-primary underline underline-offset-4"
+            >
+              how to remove watermark from photo
+            </a>{' '}
+            guide.
           </p>
         </div>
       </section>
