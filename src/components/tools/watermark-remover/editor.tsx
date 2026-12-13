@@ -14,6 +14,7 @@ import { trackToolExport, trackToolResult, trackToolUse } from "@/lib/analytics"
 export function WatermarkRemoverEditor() {
   const pathname = usePathname()
   const isHome = pathname === "/"
+  const page = "/tools/watermark-remover"
   const { user, loading } = useSupabaseUser()
   const [showSignIn, setShowSignIn] = useState(false)
   const [uploadedImage, setUploadedImage] = useState<string | null>(null)
@@ -372,7 +373,7 @@ export function WatermarkRemoverEditor() {
       formData.append("mask_file", maskFile)
 
       if (isHome) {
-        trackToolUse("watermark-remover")
+        trackToolUse("watermark-remover", { page })
       }
 
       const response = await fetch("/api/watermark-remove", {
@@ -402,7 +403,7 @@ export function WatermarkRemoverEditor() {
       if (data.success && data.imageUrl) {
         setResultImage(data.imageUrl)
         if (isHome) {
-          trackToolResult("watermark-remover")
+          trackToolResult("watermark-remover", { page })
         }
         
         if (data.creditsRemaining !== "guest") {
@@ -421,7 +422,7 @@ export function WatermarkRemoverEditor() {
   const handleDownload = () => {
     if (!resultImage) return
     if (isHome) {
-      trackToolExport("watermark-remover")
+      trackToolExport("watermark-remover", { page })
     }
     const link = document.createElement("a")
     link.href = resultImage
