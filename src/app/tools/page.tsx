@@ -70,6 +70,7 @@ export default function ToolsPage() {
                 key={tool.id}
                 href={tool.href}
                 className="group bg-white rounded-2xl border border-gray-200 p-6 hover:border-purple-300 hover:shadow-lg transition-all"
+                aria-label={tool.id === "background-remover" ? "background remover" : tool.id === "watermark-remover" ? "watermark remover" : tool.id === "ai-editor" ? "ai editor" : undefined}
               >
                 <div className="flex items-start gap-4 mb-4">
                   <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${
@@ -81,7 +82,9 @@ export default function ToolsPage() {
                   </div>
                   <div className="flex-1">
                     <div className="flex items-center gap-2 mb-1">
-                      <h2 className="text-xl font-bold">{tool.name}</h2>
+                      <h2 className="text-xl font-bold">
+                        {tool.id === "background-remover" ? "background remover" : tool.id === "watermark-remover" ? "watermark remover" : tool.id === "ai-editor" ? "ai editor" : tool.name}
+                      </h2>
                       {tool.status === "live" && (
                         <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-green-100 text-green-600 text-xs font-medium rounded-full">
                           <CheckCircle className="w-3 h-3" />

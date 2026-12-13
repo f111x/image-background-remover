@@ -118,7 +118,7 @@ export function SignInDialog({ isOpen, onClose }: SignInDialogProps) {
                 {t("sign_in", "Sign in")}
               </h2>
               <p className="text-gray-600 dark:text-gray-400">
-                Sign in to get 2 free credits. Each background-removal image uses 1 credit; when both credits are used, further background-removal processing stops until you buy more credits.
+                Sign in to use your account balance. Each image processed with a credit-based tool uses 1 credit. When your balance runs out, processing stops and we prompt you to choose a plan.
               </p>
             </div>
 

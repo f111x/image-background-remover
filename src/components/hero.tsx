@@ -26,7 +26,7 @@ export function Hero() {
         </h1>
 
         <p className="text-lg md:text-xl text-muted-foreground mb-8 max-w-3xl mx-auto">
-          Create clean cutouts for product listings, profiles, and social posts, then finish your work with practical photo and PDF tools. Visitors can try one image without registering; registered users receive 2 free credits, and each background-removal image uses 1 credit.
+          Create clean cutouts for product listings, profiles, and social posts, then finish your work with practical photo and PDF tools. Each image processed with a credit-based tool uses 1 credit. When your balance runs out, processing stops and we prompt you to sign in or choose a plan.
         </p>
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-6">
@@ -44,7 +44,7 @@ export function Hero() {
         </div>
 
         <p className="text-sm text-muted-foreground mb-12">
-          Registered users start with 2 free credits for background removal, and each background-removal image uses 1 credit. Visitors can try one image without registering. When both free credits are used, further background-removal processing stops and prompts you to <Link href="/login" className="underline underline-offset-4 hover:text-foreground">log in</Link> or <Link href="/pricing" className="underline underline-offset-4 hover:text-foreground">buy more credits</Link>. Need a different workflow? <Link href="/tools" className="underline underline-offset-4 hover:text-foreground">Explore all tools</Link>.
+          Each image processed with a credit-based tool uses 1 credit. When your balance runs out, processing stops and we prompt you to <Link href="/login" className="underline underline-offset-4 hover:text-foreground">sign in</Link> or <Link href="/pricing" className="underline underline-offset-4 hover:text-foreground">choose a plan</Link>. Need a different workflow? <Link href="/tools" className="underline underline-offset-4 hover:text-foreground">Explore all tools</Link>.
         </p>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 text-left mb-10">

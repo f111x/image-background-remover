@@ -31,7 +31,14 @@ export default function Page() {
             >
               free image to PDF converter
             </a>{' '}
-            to merge JPG, PNG, or WEBP images into an editable PDF.
+            to merge JPG, PNG, or WEBP images into an editable PDF. For a dedicated workflow, try our{' '}
+            <a
+              href="/tools/background-remover"
+              className="font-medium text-primary underline underline-offset-4"
+            >
+              background remover
+            </a>{' '}
+            tool.
           </p>
         </div>
       </section>
