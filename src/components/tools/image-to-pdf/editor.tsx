@@ -58,6 +58,7 @@ const MAX_FILES = 20
 export function ImageToPDFEditor() {
   const pathname = usePathname()
   const isHome = pathname === "/"
+  const page = "/tools/image-to-pdf"
   const { user, loading } = useSupabaseUser()
   const { t } = useLanguage()
 
@@ -140,7 +141,7 @@ export function ImageToPDFEditor() {
     setError(null)
 
     if (isHome) {
-      trackToolUse("image-to-pdf")
+      trackToolUse("image-to-pdf", { page })
     }
 
     try {
@@ -152,11 +153,11 @@ export function ImageToPDFEditor() {
         margin,
       })
       if (isHome) {
-        trackToolResult("image-to-pdf")
+        trackToolResult("image-to-pdf", { page })
       }
       downloadPDF(blob, `imagetools-${Date.now()}.pdf`)
       if (isHome) {
-        trackToolExport("image-to-pdf")
+        trackToolExport("image-to-pdf", { page })
       }
     } catch (err) {
       setError(err instanceof Error ? err.message : "PDF generation failed. Please try again")
