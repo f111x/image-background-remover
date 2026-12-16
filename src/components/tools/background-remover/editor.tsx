@@ -1,7 +1,7 @@
 "use client"
 
 import type React from "react"
-import { useState, useEffect } from "react"
+import { useState, useEffect, useRef } from "react"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import { Upload, ImageIcon, Download, Loader2, Coins, LogIn } from "lucide-react"
@@ -12,6 +12,15 @@ import { track } from "@vercel/analytics"
 import { trackToolExport, trackToolResult, trackToolUse } from "@/lib/analytics"
 
 type BackgroundRemoverPage = "home" | "background-remover"
+
+/** Mirrors the upload validation: only such a file is really usable for /api/remove-bg. */
+function isProcessableFile(candidate: File | null): candidate is File {
+  if (!candidate) return false
+  if (!candidate.type.match(/^image\/(jpeg|png|webp)$/)) return false
+  if (candidate.size <= 0) return false
+  if (candidate.size > 10 * 1024 * 1024) return false
+  return true
+}
 
 export function BackgroundRemoverEditor({ page }: { page: BackgroundRemoverPage }) {
   const { user, loading } = useSupabaseUser()
@@ -24,6 +33,9 @@ export function BackgroundRemoverEditor({ page }: { page: BackgroundRemoverPage 
   const [credits, setCredits] = useState<number | null>(null)
   const [isSubscriber, setIsSubscriber] = useState(false)
   const { t } = useLanguage()
+  // Guards so the funnel step is reported exactly once per real submission.
+  const isSubmittingRef = useRef(false)
+  const hasReportedUseRef = useRef(false)
 
   useEffect(() => {
     if (user) {
@@ -86,6 +98,11 @@ export function BackgroundRemoverEditor({ page }: { page: BackgroundRemoverPage 
       // Continue processing for guests (they just won't get credits deducted)
     }
 
+    // One submission at a time: re-entrant clicks must never double count the funnel step.
+    if (isSubmittingRef.current) return
+    isSubmittingRef.current = true
+    hasReportedUseRef.current = false
+
     setIsProcessing(true)
     track("background_remover_generate")
     setError(null)
@@ -96,7 +113,12 @@ export function BackgroundRemoverEditor({ page }: { page: BackgroundRemoverPage 
       formData.append("image_file", file)
 
       // Record the use step once per actual submission, immediately before the request.
-      trackToolUse("background-remover", { page })
+      // Only a processable file counts; the one-shot guard keeps re-renders and repeated
+      // state updates from reporting the same submission twice.
+      if (!hasReportedUseRef.current && isProcessableFile(file)) {
+        hasReportedUseRef.current = true
+        trackToolUse("background-remover", { page })
+      }
       const response = await fetch("/api/remove-bg", {
         method: "POST",
         body: formData,
@@ -152,6 +174,7 @@ export function BackgroundRemoverEditor({ page }: { page: BackgroundRemoverPage 
     } catch (err) {
       setError(err instanceof Error ? err.message : t("error_processing"))
     } finally {
+      isSubmittingRef.current = false
       setIsProcessing(false)
     }
   }
