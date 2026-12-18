@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { Layout } from "@/components/layout"
 import { Button } from "@/components/ui/button"
+import { toolFaqSchema } from "@/components/seo/tool-content"
 
 export const metadata: Metadata = {
   title: 'How to Remove a Watermark from a Photo (Free Online)',
@@ -9,9 +10,32 @@ export const metadata: Metadata = {
   alternates: { canonical: '/blog/how-to-remove-watermark-from-image' },
 }
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://imagetoolss.com'
+const canonicalUrl = `${siteUrl.replace(/\/$/, '')}/blog/how-to-remove-watermark-from-image`
+
+const faqs = [
+  { question: "Can you remove a watermark from a photo?", answer: "Yes, if the photo is yours or you have permission to edit it. Do not remove a copyright mark from material you are not authorized to modify." },
+  { question: "How do you remove a watermark from an image for free?", answer: "You can crop an edge mark with an image editor or use the site's free allowance for AI cleanup. Check the current account and credit information shown by the tool before processing an image." },
+  { question: "Will image quality decrease after removing a watermark?", answer: "It can. Inpainting may blur or distort fine detail, while repeated edits and low-resolution uploads can reduce quality. Work from the highest-quality original and compare the output before using it." },
+  { question: "Is AI watermark removal better than cropping?", answer: "AI removal is useful when the mark is away from the edge and the background can be reconstructed. Cropping is more predictable for corner or edge lettering, provided the crop does not harm the composition." },
+  { question: "Can you use a photo commercially after removing a watermark?", answer: "Only when you own the necessary rights and have permission for the intended commercial use. Removing a watermark does not grant those rights." },
+  { question: "How do you remove a watermark from a photo for free on a computer?", answer: "Open the site's Watermark Remover in a desktop browser, upload the JPG, PNG, or WEBP file, and use the brush to cover the watermark area. Generate the cleaned version, let AI reconstruct the background, inspect the edges and overall image quality, and download the result. Follow the sign-in and free-allowance prompts shown by the tool, and use the process only on an image you own or have permission to edit." },
+  { question: "Does image quality decrease after removing a watermark?", answer: "It can, because the covered pixels must be estimated. Fine texture, hard edges, faces, and text may become blurred, distorted, or inconsistent with the surrounding scene. Start with the highest-quality original, make a precise selection, compare the repaired area closely, and keep the original file. A clean original or a deliberate crop may be preferable when a large part of the image would need to be reconstructed." },
+]
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: metadata.title as string,
+  description: metadata.description as string,
+  url: canonicalUrl,
+  dateModified: '2026-12-18',
+}
+
 export default function Page() {
   return (
     <Layout>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([toolFaqSchema(faqs), articleSchema]) }} />
       <article className="pt-32 pb-20 px-4 bg-white">
         <div className="container mx-auto max-w-3xl">
           <Link href="/blog" className="text-sm text-purple-600 hover:underline">ImageTools Blog</Link>
