@@ -33,12 +33,12 @@ const faqs = [
 ]
 
 export const metadata: Metadata = {
-  title: 'free ai image to editable pdf converter online',
-  description: 'Use a free AI image to editable PDF converter online to convert images to editable PDF pages, merge JPG, PNG, and WEBP files, and download one PDF.',
+  title: 'Image to PDF Converter – Merge JPG, PNG, WEBP to PDF',
+  description: 'Convert and merge JPG, PNG, and WEBP images into one PDF. Choose page size and layout, then download. Text stays as an image; OCR is a separate step.',
   alternates: { canonical: '/tools/image-to-pdf' },
   openGraph: {
-    title: 'free ai image to editable pdf converter online',
-    description: 'Convert images to editable PDF pages, merge JPG, PNG, and WEBP files, choose a page layout, and download one PDF online.',
+    title: 'Image to PDF Converter – Merge JPG, PNG, WEBP to PDF',
+    description: 'Convert and merge JPG, PNG, and WEBP images into one PDF. Choose page size and layout, then download. Text stays as an image; OCR is a separate step.',
     url: 'https://imagetoolss.com/tools/image-to-pdf',
   },
   other: { 'article:modified_time': '2026-12-13' },
@@ -46,7 +46,6 @@ export const metadata: Metadata = {
 
 const sectionTitle = 'text-3xl md:text-4xl font-bold mb-5'
 const paragraph = 'text-base md:text-lg text-muted-foreground leading-8'
-const listItem = 'flex gap-3 leading-7'
 
 export default function Page() {
   return (
@@ -57,12 +56,12 @@ export default function Page() {
       <section className="px-4 pt-16">
         <div className="container mx-auto max-w-4xl">
           <p className="text-sm font-semibold uppercase tracking-wide text-primary mb-4">Image to PDF guide</p>
-          <h1 className="text-4xl md:text-6xl font-bold mb-6">free ai image to editable pdf converter online</h1>
+          <h1 className="text-4xl md:text-6xl font-bold mb-6">Image to PDF Converter – Merge JPG, PNG, WEBP to PDF</h1>
           <p className={paragraph}>
-            This image to PDF converter turns JPG, PNG, and WEBP files into clean PDF pages. Choose the page size and images per page, generate the document, and download it. It is designed to convert images to editable PDF pages for later annotation or document work; it does not OCR words that were already baked into an image.
+            Convert JPG, PNG, and WEBP images into a single PDF in your browser. Upload one or more images, choose the page size and layout, then generate and download the PDF. Multiple images are merged into one PDF in the order you upload them. This tool does not perform OCR: any text inside your images stays as an image, and you can select or edit it only after a separate OCR step.
           </p>
           <div className="mt-8 rounded-2xl border bg-gray-50 p-6">
-            <h2 className="text-2xl font-bold mb-4">首屏：上传图片 + PDF 版式设置（不解释，先能用）</h2>
+            <h2 className="text-2xl font-bold mb-4">上传图片并设置版式</h2>
             <p className={paragraph}>
               上传图片，选择 PDF 页面尺寸和每页图片数量，然后生成并下载 PDF。使用下方本站 Image to PDF 工具：上传图片、选页面尺寸与每页张数、生成并下载 PDF，单张免费，多张合并需登录。
             </p>
@@ -76,23 +75,14 @@ export default function Page() {
         </div>
       </section>
 
-      <ImageToPDFEditor page="image-to-pdf" />
+      <div className="[&_h1]:hidden">
+        <ImageToPDFEditor page="image-to-pdf" />
+      </div>
 
       <section className="px-4 py-16 bg-white">
         <div className="container mx-auto max-w-5xl space-y-16">
           <div>
-            <h2 className={sectionTitle}>把图片转成 PDF 的完整步骤（上传、排序、选版式、生成、下载）</h2>
-            <ol className="mt-6 space-y-5">
-              <li className={listItem}><span className="font-bold text-purple-600">1.</span><span>上传一张或多张 JPG、PNG 或 WEBP 图片。</span></li>
-              <li className={listItem}><span className="font-bold text-purple-600">2.</span><span>按照编号检查图片顺序；图片会按上传顺序写入 PDF，不需要的图片可在生成前移除。</span></li>
-              <li className={listItem}><span className="font-bold text-purple-600">3.</span><span>选择页面尺寸、方向、每页图片数量、图片填充方式和页边距。</span></li>
-              <li className={listItem}><span className="font-bold text-purple-600">4.</span><span>点击 Generate PDF 生成文件。</span></li>
-              <li className={listItem}><span className="font-bold text-purple-600">5.</span><span>下载 PDF，再使用 PDF 编辑器添加批注、签名或其他需要的内容。</span></li>
-            </ol>
-          </div>
-
-          <div>
-            <h2 className={sectionTitle}>合并多张图片为一个 PDF 的三种做法</h2>
+            <h2 className={sectionTitle}>合并多图为一个 PDF 的三种做法</h2>
             <p className={`${paragraph} mb-6`}>
               无论采用哪一种方式，要 merge images into one pdf，最终文件都应保留你选择的页面顺序。
             </p>
@@ -113,24 +103,9 @@ export default function Page() {
           </div>
 
           <div>
-            <h2 className={sectionTitle}>页面尺寸与版式怎么选：A4/Letter/Legal、每页几张、fit 与 fill 的差别</h2>
-            <div className="rounded-2xl border p-6 space-y-4">
-              <p className={paragraph}>
-                <strong>A4</strong> 适合大多数国际文件，<strong>Letter</strong> 适合美国常用文件，<strong>Legal</strong> 适合更长、包含较多行文字的表格或记录。页面方向和每页图片数量会共同决定最终版式。
-              </p>
-              <ul className="space-y-3">
-                <li className={listItem}><span className="text-purple-600">•</span><span>一图一页：细节最完整，适合合同、证件和产品特写。</span></li>
-                <li className={listItem}><span className="text-purple-600">•</span><span>多图拼页：文件更紧凑，适合收据、订单和小图集合。</span></li>
-                <li className={listItem}><span className="text-purple-600">•</span><span>Fit：显示完整图片并保留留白；Fill：铺满可用区域，但可能裁掉边缘。</span></li>
-                <li className={listItem}><span className="text-purple-600">•</span><span>Center：保持图片比例并居中显示，页面周围可能留有空白。</span></li>
-              </ul>
-            </div>
-          </div>
-
-          <div>
-            <h2 className={sectionTitle}>结果为什么不能改字：可编辑与不可编辑 PDF 的区别，我们做的是哪一种</h2>
+            <h2 className={sectionTitle}>可编辑与不可编辑 PDF 的区别</h2>
             <p className={`${paragraph} mb-6`}>
-              “Editable PDF” can mean two different things: a PDF whose page is an image, or a PDF whose words are selectable and can be changed. This tool creates the first kind. The source picture remains embedded as an image, so you can place it on a page and later annotate the PDF, but you cannot directly change words inside the original picture.
+              “可编辑 PDF”通常有两种含义：一种是页面本身是图片，另一种是文字可选择、可修改。本站工具生成的是第一种：原始图片嵌入页面，之后可以批注或签名，但图片里的文字不能直接改动。
             </p>
             <div className="grid md:grid-cols-2 gap-6">
               <div className="rounded-2xl border p-6">
@@ -145,43 +120,7 @@ export default function Page() {
           </div>
 
           <div>
-            <h2 className={sectionTitle}>需要可编辑文字时的替代做法（先扫描/OCR 再排版）与何时用哪个工具</h2>
-            <div className="rounded-2xl border p-6 space-y-4">
-              <p className={paragraph}>
-                当你需要修改正文、姓名、日期或表格字段时，不要只把扫描图放进 PDF。先用扫描工具获得清晰页面，再通过 OCR 生成文字，在文档编辑器中校对并排版，最后导出为 PDF。
-              </p>
-              <ul className="space-y-3">
-                <li className={listItem}><span className="text-purple-600">•</span><span>只需要把图片合为一个 PDF：使用本站 Image to PDF 工具，保留原图并控制页面版式。</span></li>
-                <li className={listItem}><span className="text-purple-600">•</span><span>需要修改图片中已有的文字：先扫描或 OCR，再使用文字处理或 PDF 排版工具。</span></li>
-                <li className={listItem}><span className="text-purple-600">•</span><span>需要在下载后的 PDF 上签名、批注或添加表单：生成本站 PDF 后，再用专门的 PDF 编辑器完成。</span></li>
-              </ul>
-            </div>
-          </div>
-
-          <div>
-            <h2 className={sectionTitle}>真实场景：合同扫描件、发票收据、证件、产品目录</h2>
-            <div className="grid md:grid-cols-2 gap-6">
-              <div className="rounded-2xl border p-6">
-                <h3 className="text-xl font-bold mb-3">合同扫描件</h3>
-                <p className="text-muted-foreground leading-7">按上传顺序合并页面，并选择一图一页以保留签字、印章和表格细节。</p>
-              </div>
-              <div className="rounded-2xl border p-6">
-                <h3 className="text-xl font-bold mb-3">发票与收据</h3>
-                <p className="text-muted-foreground leading-7">使用多图拼页减少文件页数；需要修改金额或抬头时，先 OCR 再排版。</p>
-              </div>
-              <div className="rounded-2xl border p-6">
-                <h3 className="text-xl font-bold mb-3">证件与证书</h3>
-                <p className="text-muted-foreground leading-7">用 Fit 保留证件完整边缘，选择标准页面尺寸以便打印和归档。</p>
-              </div>
-              <div className="rounded-2xl border p-6">
-                <h3 className="text-xl font-bold mb-3">产品目录</h3>
-                <p className="text-muted-foreground leading-7">将产品照片统一到网格中，再按需要添加说明页或顺序清单。</p>
-              </div>
-            </div>
-          </div>
-
-          <div>
-            <h2 className={sectionTitle}>FAQ + 一句回到工具的收尾</h2>
+            <h2 className={sectionTitle}>FAQ</h2>
             <div className="grid md:grid-cols-2 gap-4 mt-6">
               {faqs.map((faq) => (
                 <div key={faq.question} className="rounded-2xl border p-5 bg-gray-50">
@@ -206,7 +145,7 @@ export default function Page() {
           <div className="pt-4 text-center text-sm text-muted-foreground">
             <p>
               Need another image first? Return to <Link href="/" className="underline hover:text-purple-600">ImageTools home</Link> or use <Link href="/tools/background-remover" className="underline hover:text-purple-600">Background Remover</Link> before converting images to PDF.
-          </p>
+            </p>
           </div>
         </div>
       </section>
