@@ -17,6 +17,15 @@ export default function Page() {
     <Layout>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(toolFaqSchema(faqs)) }} />
       <LandingPage title='Make Product Photo White Background' description='Create clean white background product images for marketplaces and online stores.' ctaHref='/tools/background-remover' ctaLabel='Upload Image' steps={['Upload your image', 'Let AI remove the background', 'Download your result']} benefits={['Automatic background removal', 'Transparent PNG output', 'Works for ecommerce, logos, portraits, and social images', 'Fast online workflow']} useCases={['Product photos', 'Logo assets', 'Profile photos', 'Marketing images']} faqs={faqs} />
+      <section className="container mx-auto max-w-5xl px-4 pb-12">
+        <p className="text-muted-foreground">
+          Need to remove a background from any image? Try our{" "}
+          <a href="/tools/background-remover" className="underline hover:text-foreground">
+            background remover tool
+          </a>
+          .
+        </p>
+      </section>
     </Layout>
   )
 }
