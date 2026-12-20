@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import Link from "next/link"
 import { Layout } from "@/components/layout"
 import { LandingPage } from "@/components/seo/landing-page"
 import { toolFaqSchema } from "@/components/seo/tool-content"
