@@ -55,7 +55,12 @@ const MARGIN_OPTIONS: { value: PageMargin; label: string }[] = [
 
 const MAX_FILES = 20
 
-export function ImageToPDFEditor() {
+export interface ImageToPDFEditorProps {
+  /** Where the tool is mounted, e.g. "image-to-pdf" or "home". */
+  page?: string
+}
+
+export function ImageToPDFEditor({ page: _page }: ImageToPDFEditorProps = {}) {
   const pathname = usePathname()
   const isHome = pathname === "/"
   const page = "/tools/image-to-pdf"
@@ -188,15 +193,15 @@ export function ImageToPDFEditor() {
     <>
       <section id="editor" className="py-20 px-4 bg-secondary/30">
         <div className="container mx-auto max-w-6xl">
-          <div className="text-center mb-12">
+          <div className="text-center mb-8 sm:mb-12">
             <span className="text-primary font-semibold text-sm uppercase tracking-wide flex items-center justify-center gap-2">
               <FileText className="w-4 h-4" />
               {t("pdf_section_tag", "Free Tool")}
             </span>
-            <h1 className="text-4xl md:text-5xl font-bold mt-2 mb-4">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold mt-2 mb-4">
               {t("pdf_title", "Image to PDF")}
             </h1>
-            <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
+            <p className="text-muted-foreground text-base sm:text-lg max-w-2xl mx-auto">
               {t("pdf_subtitle", "Convert your images into professional PDF documents in seconds")}
             </p>
           </div>
@@ -217,9 +222,9 @@ export function ImageToPDFEditor() {
 
           <div className="grid lg:grid-cols-2 gap-6">
             {/* Left: Upload & Preview */}
-            <Card className="p-6">
-              <div className="flex items-center gap-2 mb-4">
-                <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
+            <Card className="p-4 sm:p-6">
+              <div className="flex flex-wrap items-center gap-2 mb-4">
+                <div className="w-10 h-10 shrink-0 rounded-lg bg-primary/10 flex items-center justify-center">
                   <Upload className="w-5 h-5 text-primary" />
                 </div>
                 <h3 className="font-bold text-lg">{t("upload_image", "Upload Image")}</h3>
@@ -233,7 +238,7 @@ export function ImageToPDFEditor() {
               {/* Upload area */}
               {images.length === 0 ? (
                 <div
-                  className="border-2 border-dashed border-border rounded-lg p-12 text-center hover:border-primary/50 transition-colors cursor-pointer bg-muted/30"
+                  className="border-2 border-dashed border-border rounded-lg p-5 sm:p-12 text-center hover:border-primary/50 transition-colors cursor-pointer bg-muted/30"
                   onDrop={handleDrop}
                   onDragOver={handleDragOver}
                 >
@@ -255,7 +260,7 @@ export function ImageToPDFEditor() {
                 <div className="space-y-4">
                   {/* Thumbnail grid */}
                   <div
-                    className="border-2 border-dashed border-border rounded-lg p-4 min-h-[200px] bg-muted/20"
+                    className="border-2 border-dashed border-border rounded-lg p-3 sm:p-4 min-h-[160px] sm:min-h-[200px] bg-muted/20"
                     onDrop={handleDrop}
                     onDragOver={handleDragOver}
                   >
@@ -268,7 +273,7 @@ export function ImageToPDFEditor() {
                       id="pdf-image-upload"
                     />
                     <label htmlFor="pdf-image-upload" className="block cursor-pointer">
-                      <div className="grid grid-cols-4 gap-2">
+                      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2">
                         {images.map((img, index) => (
                           <div key={index} className="relative group">
                             <div className="aspect-square rounded-lg overflow-hidden border bg-white">
@@ -338,9 +343,9 @@ export function ImageToPDFEditor() {
             </Card>
 
             {/* Right: Settings & Generate */}
-            <Card className="p-6">
-              <div className="flex items-center gap-2 mb-4">
-                <div className="w-10 h-10 rounded-lg bg-purple-500/10 flex items-center justify-center">
+            <Card className="p-4 sm:p-6">
+              <div className="flex flex-wrap items-center gap-2 mb-4">
+                <div className="w-10 h-10 shrink-0 rounded-lg bg-purple-500/10 flex items-center justify-center">
                   <FileText className="w-5 h-5 text-purple-500" />
                 </div>
                 <h3 className="font-bold text-lg">{t("pdf_settings", "PDF Settings")}</h3>
@@ -355,7 +360,7 @@ export function ImageToPDFEditor() {
                       <button
                         key={opt.value}
                         onClick={() => setPageSize(opt.value)}
-                        className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${
+                        className={`w-full sm:w-auto px-4 py-2 rounded-lg text-sm font-medium transition-all ${
                           pageSize === opt.value
                             ? "bg-purple-500 text-white"
                             : "bg-muted hover:bg-muted/70 text-muted-foreground"
@@ -375,7 +380,7 @@ export function ImageToPDFEditor() {
                       <button
                         key={opt.value}
                         onClick={() => setOrientation(opt.value)}
-                        className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${
+                        className={`w-full sm:w-auto px-4 py-2 rounded-lg text-sm font-medium transition-all ${
                           orientation === opt.value
                             ? "bg-purple-500 text-white"
                             : "bg-muted hover:bg-muted/70 text-muted-foreground"
@@ -395,7 +400,7 @@ export function ImageToPDFEditor() {
                       <button
                         key={opt.value}
                         onClick={() => setImagesPerPage(opt.value)}
-                        className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${
+                        className={`w-full sm:w-auto px-4 py-2 rounded-lg text-sm font-medium transition-all ${
                           imagesPerPage === opt.value
                             ? "bg-purple-500 text-white"
                             : "bg-muted hover:bg-muted/70 text-muted-foreground"
@@ -415,7 +420,7 @@ export function ImageToPDFEditor() {
                       <button
                         key={opt.value}
                         onClick={() => setImageFit(opt.value)}
-                        className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${
+                        className={`w-full sm:w-auto px-4 py-2 rounded-lg text-sm font-medium transition-all ${
                           imageFit === opt.value
                             ? "bg-purple-500 text-white"
                             : "bg-muted hover:bg-muted/70 text-muted-foreground"
@@ -435,7 +440,7 @@ export function ImageToPDFEditor() {
                       <button
                         key={opt.value}
                         onClick={() => setMargin(opt.value)}
-                        className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${
+                        className={`w-full sm:w-auto px-4 py-2 rounded-lg text-sm font-medium transition-all ${
                           margin === opt.value
                             ? "bg-purple-500 text-white"
                             : "bg-muted hover:bg-muted/70 text-muted-foreground"
