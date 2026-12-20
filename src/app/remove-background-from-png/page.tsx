@@ -61,7 +61,7 @@ export default function Page() {
             When you remove the background from a PNG, the tool writes the result as a PNG file with an alpha channel. The alpha channel stores transparency, so the removed background becomes fully transparent while the subject keeps its original colours.
           </p>
           <p className="text-muted-foreground">
-            That is why the result is still a transparent PNG: the PNG format supports the alpha channel, and the tool keeps it intact. You can place the result on any background - white, coloured, or a web page - without a visible box around the subject.
+            That is why the result is still a transparent PNG: the PNG format supports the alpha channel, and the tool keeps it intact. You can place the result on any background - white, coloured, or a web page - without a visible box around the subject. The output comes straight from the site's <Link href="/tools/background-remover" className="font-medium text-primary underline underline-offset-4">background remover</Link>, so the cutout is ready to drop into your listing.
           </p>
         </div>
       </section>

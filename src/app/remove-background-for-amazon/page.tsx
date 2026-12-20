@@ -71,7 +71,7 @@ export default function Page() {
         <div className="container mx-auto max-w-5xl space-y-14">
           <div className="max-w-3xl mx-auto text-center">
             <h2 className="text-3xl md:text-4xl font-bold mb-4">How to prepare an Amazon-ready product image</h2>
-            <p className="text-lg text-muted-foreground">Start with a sharp, well-lit source photo. Upload it to the site’s background remover, remove the backdrop in one click, and inspect the isolated product. The final image must also meet the Amazon product photo requirements for the listing and category.</p>
+            <p className="text-lg text-muted-foreground">Start with a sharp, well-lit source photo. Upload it to the site’s <Link href="/tools/background-remover" className="font-medium text-primary underline underline-offset-4 hover:text-purple-900">background remover</Link>, remove the backdrop in one click, and inspect the isolated product. The final image must also meet the Amazon product photo requirements for the listing and category.</p>
           </div>
 
           <div className="grid md:grid-cols-3 gap-6">
