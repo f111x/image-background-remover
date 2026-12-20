@@ -65,7 +65,7 @@ export default function Page() {
             <div>
               <h3 className="text-2xl font-bold mb-3">在浏览器里免费完成，图片不上传</h3>
               <p className="text-muted-foreground">
-                整个过程在浏览器里即可完成：上传 JPG 图片，AI 自动移除背景，然后下载透明 PNG。图片仅用于本次处理，不会被长期保存，也不需要安装任何软件。这个 jpg background remover 适合快速处理单张图片，无论是产品照片、头像还是社交媒体图片。
+                整个过程在浏览器里即可完成：<Link href="/tools/background-remover" className="font-medium text-primary underline underline-offset-4">background remover</Link> 支持上传 JPG 图片，AI 自动移除背景，然后下载透明 PNG。图片仅用于本次处理，不会被长期保存，也不需要安装任何软件。这个 jpg background remover 适合快速处理单张图片，无论是产品照片、头像还是社交媒体图片。
               </p>
             </div>
 
