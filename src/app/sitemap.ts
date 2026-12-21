@@ -32,6 +32,7 @@ const seoRoutes = [
   "/ai-product-photo-editor",
   "/remove-background-from-logo",
   "/remove-background-from-jpg",
+  "/jak-odstranit-pozadi-obrazku",
   "/remove-background-from-png",
   "/remove-text-from-image",
   "/remove-object-from-image",
