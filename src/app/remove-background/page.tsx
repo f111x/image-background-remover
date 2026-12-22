@@ -45,6 +45,13 @@ export default function Page() {
             >
               how to remove watermark from photo
             </a>{' '}
+            guide. For JPG-specific guidance, see our{' '}
+            <a
+              href="/remove-background-from-jpg"
+              className="font-medium text-primary underline underline-offset-4"
+            >
+              remove background from jpg
+            </a>{' '}
             guide.
           </p>
         </div>
