@@ -73,6 +73,16 @@ export default function ToolsPage() {
             </Link>{' '}
             guide.
           </p>
+          <p className="text-muted-foreground mt-2">
+            For JPG background removal guidance, see our{' '}
+            <Link
+              href="/remove-background-from-jpg"
+              className="font-medium text-purple-600 underline underline-offset-4 hover:text-purple-700"
+            >
+              remove background from jpg
+            </Link>{' '}
+            guide.
+          </p>
         </section>
 
         {/* Tools Grid */}
