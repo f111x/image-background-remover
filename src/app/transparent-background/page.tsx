@@ -17,6 +17,16 @@ export default function Page() {
     <Layout>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(toolFaqSchema(faqs)) }} />
       <LandingPage title='Make Image Background Transparent' description='Create transparent image backgrounds online with an AI background remover.' ctaHref='/tools/background-remover' ctaLabel='Upload Image' steps={['Upload your image', 'Let AI remove the background', 'Download your result']} benefits={['Automatic background removal', 'Transparent PNG output', 'Works for ecommerce, logos, portraits, and social images', 'Fast online workflow']} useCases={['Product photos', 'Logo assets', 'Profile photos', 'Marketing images']} faqs={faqs} />
+      <p className="text-center text-muted-foreground mt-4">
+        For a JPG-specific guide, see{' '}
+        <a
+          href="/remove-background-from-jpg"
+          className="font-medium text-primary underline underline-offset-4"
+        >
+          remove background from jpg
+        </a>{' '}
+        guide.
+      </p>
     </Layout>
   )
 }

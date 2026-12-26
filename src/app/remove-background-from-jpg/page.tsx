@@ -1,25 +1,24 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { Layout } from "@/components/layout"
-import { LandingPage } from "@/components/seo/landing-page"
 import { toolFaqSchema } from "@/components/seo/tool-content"
 
 const faqs = [
-  { question: 'Can I remove backgrounds online?', answer: 'Yes. Upload an image and use ImageTools to remove the background online.' },
-  { question: 'Can I make the background transparent?', answer: 'Yes. The background remover is designed for transparent PNG-style output.' },
-  { question: 'What files are supported?', answer: 'JPG, PNG, and WEBP images are supported.' },
-  { question: 'Is this useful for ecommerce?', answer: 'Yes. It works well for product photos, online stores, and marketplace listings.' },
-  { question: 'Can I remove white background from JPG?', answer: 'Yes. The jpg background remover can remove white backgrounds from JPG images and export a transparent PNG.' },
+  { question: "Can I remove backgrounds online?", answer: "Yes. Upload a JPG, PNG, or WEBP image and use ImageTools to remove the background online." },
+  { question: "Can I make the background transparent?", answer: "Yes. The background remover is designed for transparent PNG-style output." },
+  { question: "What files are supported?", answer: "JPG, PNG, and WEBP images are supported." },
+  { question: "Is this useful for ecommerce?", answer: "Yes. It works well for product photos, online stores, and marketplace listings." },
+  { question: "Can I remove white background from JPG?", answer: "Yes. The jpg background remover can remove white backgrounds from JPG images and export a transparent PNG." },
 ]
 
 export const metadata: Metadata = {
-  title: 'Remove Background from JPG',
-  description: 'Remove JPG image backgrounds online with AI. The jpg background remover handles photos, logos, and product images - remove jpg background and get a transparent PNG.',
-  alternates: { canonical: '/remove-background-from-jpg' },
+  title: "Remove Background from JPG",
+  description: "Remove JPG image backgrounds online with AI. The jpg background remover handles photos, logos, and product images - remove jpg background and get a transparent PNG.",
+  alternates: { canonical: "/remove-background-from-jpg" },
   openGraph: {
-    title: 'Remove Background from JPG',
-    description: 'Remove JPG image backgrounds online with AI. The jpg background remover handles photos, logos, and product images - remove jpg background and get a transparent PNG.',
-    url: 'https://imagetoolss.com/remove-background-from-jpg',
+    title: "Remove Background from JPG",
+    description: "Remove JPG image backgrounds online with AI. The jpg background remover handles photos, logos, and product images - remove jpg background and get a transparent PNG.",
+    url: "https://imagetoolss.com/remove-background-from-jpg",
   },
 }
 
@@ -27,69 +26,101 @@ export default function Page() {
   return (
     <Layout>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(toolFaqSchema(faqs)) }} />
-      <LandingPage
-        title='Remove Background from JPG'
-        description='Remove JPG image backgrounds online with AI.'
-        ctaHref='/tools/background-remover'
-        ctaLabel='Upload Image'
-        steps={['Upload your image', 'Let AI remove the background', 'Download your result']}
-        benefits={['Automatic background removal', 'Transparent PNG output', 'Works for ecommerce, logos, portraits, and social images', 'Fast online workflow']}
-        useCases={['Product photos', 'Logo assets', 'Profile photos', 'Marketing images']}
-        faqs={faqs}
-      />
+
+      <section className="pt-28 pb-8 px-4 bg-gradient-to-b from-background to-secondary/30">
+        <div className="container mx-auto max-w-5xl text-center">
+          <h1 className="text-4xl md:text-6xl font-bold mb-4">Remove Background from JPG</h1>
+          <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto mb-8">
+            Remove JPG image backgrounds online with AI.
+          </p>
+
+          <div className="mx-auto max-w-2xl rounded-2xl border bg-white p-6 md:p-8 shadow-sm text-left">
+            <h2 className="text-xl font-bold mb-2">Background remover</h2>
+            <p className="text-muted-foreground mb-4">
+              上传 JPG，AI 自动移除背景，浏览器内完成，输出透明 PNG
+            </p>
+            <Link
+              href="/background-remover"
+              className="inline-flex items-center justify-center rounded-full bg-purple-600 px-6 py-3 font-semibold text-white hover:bg-purple-700"
+            >
+              Open background remover
+            </Link>
+          </div>
+        </div>
+      </section>
 
       <section className="px-4 py-16 bg-white">
         <div className="container mx-auto max-w-5xl space-y-14">
-          <div className="text-center max-w-3xl mx-auto">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">JPG 背景移除指南</h2>
-            <p className="text-lg text-muted-foreground">
-              了解如何移除 JPG 背景、为什么输出是透明 PNG，以及在浏览器里免费完成背景移除的步骤。
+          <div>
+            <h2 className="text-3xl md:text-4xl font-bold mb-4">Remove the background from a JPG in three steps</h2>
+            <ol className="space-y-4">
+              <li className="rounded-2xl border p-5 bg-gray-50">
+                <strong className="font-bold">1. Upload your JPG.</strong>
+                <p className="text-muted-foreground mt-1">Choose a JPG or JPEG file. The editor accepts JPG, PNG, and WEBP images.</p>
+              </li>
+              <li className="rounded-2xl border p-5 bg-gray-50">
+                <strong className="font-bold">2. Let AI remove the background.</strong>
+                <p className="text-muted-foreground mt-1">AI detects the subject and removes the background automatically in the browser.</p>
+              </li>
+              <li className="rounded-2xl border p-5 bg-gray-50">
+                <strong className="font-bold">3. Download the transparent PNG.</strong>
+                <p className="text-muted-foreground mt-1">The result is exported as a transparent PNG because JPG cannot store transparency.</p>
+              </li>
+            </ol>
+          </div>
+
+          <div>
+            <h2 className="text-3xl md:text-4xl font-bold mb-3">Why the download is a transparent PNG</h2>
+            <p className="text-muted-foreground">
+              JPG does not support an alpha channel. When you remove a background, the empty area cannot be saved in a JPG file, so the tool exports a transparent PNG instead. PNG supports alpha transparency, which is why a removed JPG background becomes a transparent PNG download.
             </p>
           </div>
 
-          <div className="space-y-12">
-            <div>
-              <h3 className="text-2xl font-bold mb-3">为什么移除 JPG 背景后得到的是透明 PNG</h3>
-              <p className="text-muted-foreground">
-                JPG 格式本身不支持透明通道。当你移除 JPG 的背景后，透明区域无法保存在 JPG 文件中，因此系统会自动导出为透明 PNG。这是移除背景后得到透明 PNG 的根本原因：PNG 支持 alpha 透明通道，而 JPG 不支持。
-              </p>
-            </div>
-
-            <div>
-              <h3 className="text-2xl font-bold mb-3">JPG 没有透明通道：这决定了输出格式</h3>
-              <p className="text-muted-foreground">
-                JPG 没有透明通道（alpha channel），所以背景移除工具必须将结果输出为 PNG 才能保留透明背景。无论你上传的是 JPG、JPEG 还是其他格式，只要移除背景，下载的文件都是透明 PNG。这也是为什么 remove background from jpeg 和 remove jpg background 最终都会生成 PNG 文件。
-              </p>
-            </div>
-
-            <div>
-              <h3 className="text-2xl font-bold mb-3">在浏览器里免费完成，图片不上传</h3>
-              <p className="text-muted-foreground">
-                整个过程在浏览器里即可完成：<Link href="/tools/background-remover" className="font-medium text-primary underline underline-offset-4">background remover</Link> 支持上传 JPG 图片，AI 自动移除背景，然后下载透明 PNG。图片仅用于本次处理，不会被长期保存，也不需要安装任何软件。这个 jpg background remover 适合快速处理单张图片，无论是产品照片、头像还是社交媒体图片。
-              </p>
-            </div>
-
-            <div>
-              <h3 className="text-2xl font-bold mb-3">适合移除背景的 JPG 类型</h3>
-              <p className="text-muted-foreground">
-                适合移除背景的 JPG 类型包括：电商产品照片（如白底商品图）、logo 素材、个人头像、社交媒体营销图，以及需要透明背景的任何 JPG 图片。对于有清晰主体边缘的图片，AI 移除背景的效果通常更好。
-              </p>
-            </div>
-
-            <div>
-              <h3 className="text-2xl font-bold mb-3">常见问题补充：会损失质量吗</h3>
-              <p className="text-muted-foreground">
-                移除背景后输出为透明 PNG，不会像反复保存 JPG 那样累积压缩损失。PNG 是无损格式，因此透明背景的最终文件在质量上是有保障的。无论你是要 remove white background from jpg，还是移除其他颜色的背景，工具都会输出干净、透明的 PNG 结果。
-              </p>
-            </div>
+          <div>
+            <h2 className="text-3xl md:text-4xl font-bold mb-3">JPGs that remove cleanly, and the ones that don't</h2>
+            <p className="text-muted-foreground">
+              JPGs with a single clear subject and a smooth, contrasting background usually remove cleanly. Images with fine hair, transparent glass, low contrast, or a busy background are harder. The result is easiest to verify when you inspect the edges and the transparency checkerboard before saving.
+            </p>
           </div>
 
-          <div className="rounded-2xl border p-8 bg-gray-50 text-center">
-            <h2 className="text-2xl font-bold mb-4">背景移除工具</h2>
-            <p className="text-muted-foreground mb-6">上传图片、AI 移除背景、下载透明 PNG</p>
-            <Link href="/tools/background-remover" className="inline-flex items-center justify-center rounded-full bg-purple-600 px-8 py-3 font-semibold text-white hover:bg-purple-700">
-              打开背景移除工具
-            </Link>
+          <div>
+            <h2 className="text-3xl md:text-4xl font-bold mb-3">White, plain and busy backgrounds</h2>
+            <p className="text-muted-foreground">
+              White and plain backgrounds remove quickly because AI can isolate the subject with a clean edge. Busy backgrounds, patterns, or a background that is the same color as the subject need more care. When the background is busy, review the preview carefully and only download a PNG that has clean edges.
+            </p>
+          </div>
+
+          <div>
+            <h2 className="text-3xl md:text-4xl font-bold mb-3">Product photos and marketplace listings</h2>
+            <p className="text-muted-foreground">
+              Product photos are a common use case. Remove the background from a product JPG to get a transparent PNG for marketplace listings, catalog cutouts, and storefront preparation. For a batch of products, process each image separately and check each transparent edge before moving on.
+            </p>
+          </div>
+
+          <div>
+            <h2 className="text-3xl md:text-4xl font-bold mb-3">Logos, text and thin edges</h2>
+            <p className="text-muted-foreground">
+              Logos, text, and thin edges need extra attention. AI may leave a faint halo or cut into thin strokes. For logos and text, inspect the result at 100% zoom before saving. If an edge looks rough, retry the image or choose a source with a simpler background.
+            </p>
+          </div>
+
+          <div>
+            <h2 className="text-3xl md:text-4xl font-bold mb-3">Quality, file size and what to check before saving</h2>
+            <p className="text-muted-foreground">
+              The output is a PNG, which is lossless, so the transparent result does not accumulate JPG compression damage. File size varies with image dimensions and subject detail, typically from a few hundred KB to several MB. Before saving, check that the edges are clean, the subject is complete, and the transparency is actually transparent in the preview.
+            </p>
+          </div>
+
+          <div>
+            <h2 className="text-3xl md:text-4xl font-bold mb-6">FAQ</h2>
+            <div className="grid md:grid-cols-2 gap-4">
+              {faqs.map((faq) => (
+                <div key={faq.question} className="rounded-2xl border p-5 bg-gray-50">
+                  <h3 className="font-bold mb-2">{faq.question}</h3>
+                  <p className="text-sm text-muted-foreground">{faq.answer}</p>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
