@@ -58,11 +58,11 @@ export default function Page() {
             <p className="text-muted-foreground">Say you have three phone photos to hand to a client — receipt.jpg (2000×1500), photo2.jpg (1600×2400), and photo3.jpg (1920×1080). Upload them in that order, then use these settings:</p>
             <div className="bg-muted p-4 rounded-lg">
               <p className="text-sm font-semibold mb-3">Editable settings</p>
-              <pre className="text-sm overflow-x-auto"><code>{"page_size": "A4",
+              <pre className="text-sm overflow-x-auto"><code>{`{"page_size": "A4",
   "orientation": "portrait",
   "images_per_page": 1,
   "fit_mode": "fit_to_page",
-  "margin_cm": 1.0}
+  "margin_cm": 1.0}`}
 </code></pre>
             </div>
             <p className="text-muted-foreground">That yields three A4 pages, each photo scaled to fit the 21.0 × 29.7 cm page with a 1 cm margin, and nothing cropped. Switch images_per_page to 4 and fit_mode to "grid" if you need a 1-page contact sheet instead — the first two photos share page one, the third sits alone on page two.</p>
