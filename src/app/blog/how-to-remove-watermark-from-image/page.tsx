@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button"
 import { toolFaqSchema } from "@/components/seo/tool-content"
 
 export const metadata: Metadata = {
-  title: 'Remove Watermark from Photo Free Online | ImageTools',
+  title: 'Remove Watermark from Photo Free Online',
   description: 'Mark the watermark, logo or timestamp and AI rebuilds the background. Compare before and after, then download. Free to try — no account needed.',
   alternates: { canonical: '/blog/how-to-remove-watermark-from-image' },
 }
