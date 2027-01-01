@@ -442,44 +442,26 @@ export function WatermarkRemoverEditor() {
 
   return (
     <>
-      <section id="editor" className="py-20 px-4 bg-secondary/30">
+      <section id="editor" className="pt-6 pb-12 md:py-20 px-4 bg-secondary/30">
         <div className="container mx-auto max-w-6xl">
-          <div className="text-center mb-12">
-            <span className="text-primary font-semibold text-sm uppercase tracking-wide">Watermark Remover</span>
-            <h1 className="text-4xl md:text-5xl font-bold mt-2 mb-4">AI Watermark Removal</h1>
-            <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-              Upload your image and paint over the watermark area to remove it with AI
+          <div className="text-center mb-4 md:mb-12">
+            <span className="text-primary font-semibold text-sm uppercase tracking-wide">Free Online Tool</span>
+            <h1 className="text-3xl md:text-5xl font-bold mt-1 md:mt-2 mb-2 md:mb-4">Watermark Remover</h1>
+            <p className="text-muted-foreground text-sm md:text-lg max-w-2xl mx-auto">
+              Upload a JPG, PNG, or WEBP, paint over the watermark, and let AI rebuild the area.
             </p>
           </div>
 
-          {/* Credits / Guest Notice Display */}
-          <div className="flex justify-center mb-6">
-            {!loading && user && credits !== null ? (
-              <div className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium ${
-                credits > 0 
-                  ? "bg-yellow-500/20 text-yellow-400" 
-                  : "bg-red-500/20 text-red-400"
-              }`}>
-                <Coins className="w-4 h-4" />
-                <span>{credits} credits available (1 credit/use)</span>
-              </div>
-            ) : !loading && !user ? (
-              <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-purple-500/20 text-purple-300 text-sm">
-                <span>👋 Each image uses 1 credit · <button onClick={() => setShowSignIn(true)} className="underline hover:text-purple-200">{t("login")} to use your account balance</button></span>
-              </div>
-            ) : null}
-          </div>
-
           {error && (
-            <div className="bg-destructive/10 text-destructive text-center py-3 px-4 rounded-lg mb-6 max-w-xl mx-auto">
+            <div className="bg-destructive/10 text-destructive text-center py-3 px-4 rounded-lg mb-3 md:mb-6 max-w-xl mx-auto">
               {error}
             </div>
           )}
 
-          <div className="grid lg:grid-cols-2 gap-6">
+          <div className="grid lg:grid-cols-2 gap-4 md:gap-6">
             {/* Upload & Editor Card */}
-            <Card className="p-6">
-              <div className="flex items-center gap-2 mb-4">
+            <Card className="p-4 md:p-6">
+              <div className="flex items-center gap-2 mb-2 md:mb-4">
                 <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
                   <Upload className="w-5 h-5 text-primary" />
                 </div>
@@ -493,7 +475,7 @@ export function WatermarkRemoverEditor() {
 
                 {/* Upload area */}
                 {!uploadedImage ? (
-                  <div className="border-2 border-dashed border-border rounded-lg p-8 text-center hover:border-primary/50 transition-colors cursor-pointer bg-muted/30">
+                  <div className="border-2 border-dashed border-border rounded-lg p-5 md:p-8 text-center hover:border-primary/50 transition-colors cursor-pointer bg-muted/30">
                     <input
                       type="file"
                       accept="image/jpeg,image/png,image/webp"
@@ -607,8 +589,8 @@ export function WatermarkRemoverEditor() {
             </Card>
 
             {/* Result Card */}
-            <Card className="p-6">
-              <div className="flex items-center gap-2 mb-4">
+            <Card className="p-4 md:p-6">
+              <div className="flex items-center gap-2 mb-2 md:mb-4">
                 <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
                   <ImageIcon className="w-5 h-5 text-primary" />
                 </div>
@@ -681,6 +663,24 @@ export function WatermarkRemoverEditor() {
                 </div>
               )}
             </Card>
+          </div>
+
+          {/* Credits / Guest Notice Display */}
+          <div className="flex justify-center mt-4 md:mt-6">
+            {!loading && user && credits !== null ? (
+              <div className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium ${
+                credits > 0 
+                  ? "bg-yellow-500/20 text-yellow-400" 
+                  : "bg-red-500/20 text-red-400"
+              }`}>
+                <Coins className="w-4 h-4" />
+                <span>{credits} credits available (1 credit/use)</span>
+              </div>
+            ) : !loading && !user ? (
+              <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-purple-500/20 text-purple-300 text-sm">
+                <span>👋 Each image uses 1 credit · <button onClick={() => setShowSignIn(true)} className="underline hover:text-purple-200">{t("login")} to use your account balance</button></span>
+              </div>
+            ) : null}
           </div>
         </div>
       </section>
