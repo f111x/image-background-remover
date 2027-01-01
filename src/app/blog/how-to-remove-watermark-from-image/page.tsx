@@ -4,9 +4,12 @@ import { Layout } from "@/components/layout"
 import { Button } from "@/components/ui/button"
 import { toolFaqSchema } from "@/components/seo/tool-content"
 
+const pageTitle = 'How to Remove Watermark from Photo — Free Online | ImageTools'
+const pageDescription = 'Remove a watermark from a photo in 4 steps: upload it, mark the logo or text, let AI rebuild the background, download. Free online, no account needed.'
+
 export const metadata: Metadata = {
-  title: 'Remove Watermark from Photo Free Online',
-  description: 'Mark the watermark, logo or timestamp and AI rebuilds the background. Compare before and after, then download. Free to try — no account needed.',
+  title: { absolute: pageTitle },
+  description: pageDescription,
   alternates: { canonical: '/blog/how-to-remove-watermark-from-image' },
 }
 
@@ -26,8 +29,8 @@ const faqs = [
 const articleSchema = {
   "@context": "https://schema.org",
   "@type": "Article",
-  headline: metadata.title as string,
-  description: metadata.description as string,
+  headline: pageTitle,
+  description: pageDescription,
   url: canonicalUrl,
   dateModified: '2026-12-18',
 }
