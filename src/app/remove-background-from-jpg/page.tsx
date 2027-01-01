@@ -40,7 +40,7 @@ export default function Page() {
               上传 JPG，AI 自动移除背景，浏览器内完成，输出透明 PNG
             </p>
             <Link
-              href="/background-remover"
+              href="/tools/background-remover"
               className="inline-flex items-center justify-center rounded-full bg-purple-600 px-6 py-3 font-semibold text-white hover:bg-purple-700"
             >
               Open background remover
@@ -93,7 +93,7 @@ export default function Page() {
           <div>
             <h2 className="text-3xl md:text-4xl font-bold mb-3">Product photos and marketplace listings</h2>
             <p className="text-muted-foreground">
-              Product photos are a common use case. Remove the background from a product JPG to get a transparent PNG for marketplace listings, catalog cutouts, and storefront preparation. For a batch of products, process each image separately and check each transparent edge before moving on.
+              Product photos are a common use case. Remove the background from a product JPG to get a transparent PNG for marketplace listings, catalog cutouts, and storefront preparation. For a batch of products, process each image separately and check each transparent edge before moving on. To get started, <Link href="/tools/background-remover" className="font-medium text-primary underline underline-offset-4">open the background remover tool</Link> and upload one JPG.
             </p>
           </div>
 

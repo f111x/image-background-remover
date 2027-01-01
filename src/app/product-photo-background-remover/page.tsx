@@ -23,7 +23,7 @@ export default function Page() {
           Use our <Link href='/tools/background-remover' className='text-blue-600 hover:underline'>background remover tool</Link> to strip backgrounds from product photos automatically in seconds.
         </p>
         <p className='text-muted-foreground'>
-          Looking for a fast cleanup? Try the <Link href='/tools/background-remover' className='text-blue-600 hover:underline'>background remover</Link> for transparent PNG output on ecommerce images.
+          Looking for a fast cleanup? Try the <Link href='/tools/background-remover' className='text-blue-600 hover:underline'>background remover</Link> for transparent PNG output on ecommerce images. You can <Link href='/tools/background-remover' className='text-blue-600 hover:underline'>open the background remover tool</Link> and drop a product photo in.
         </p>
       </section>
     </Layout>
