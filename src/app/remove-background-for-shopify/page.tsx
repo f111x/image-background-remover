@@ -24,7 +24,7 @@ export default function Page() {
           <div className="text-center max-w-3xl mx-auto">
             <h2 className="text-3xl md:text-4xl font-bold mb-4">Shopify product photo background guide</h2>
             <p className="text-lg text-muted-foreground">
-              Upload the product image, remove the background in the browser, then check the cutout before adding it to your Shopify product photo. The <Link href="/tools/background-remover" className="font-medium text-primary underline underline-offset-4 hover:text-purple-900">background remover</Link> keeps the subject and drops everything behind it in one step.
+              Upload the product image, remove the background in the browser, then check the cutout before adding it to your Shopify product photo. The <Link href="/tools/background-remover" className="font-medium text-primary underline underline-offset-4 hover:text-purple-900">background remover</Link> keeps the subject and drops everything behind it in one step. You can <Link href="/tools/background-remover" className="font-medium text-primary underline underline-offset-4">open the background remover tool</Link> here and start with a single product photo.
             </p>
           </div>
         </div>
