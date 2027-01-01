@@ -17,7 +17,6 @@ const coreRoutes = [
 
 const seoRoutes = [
   "/remove-background",
-  "/background-remover",
   "/transparent-background",
   "/watermark-remover",
   "/remove-watermark",

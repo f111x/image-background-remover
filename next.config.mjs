@@ -27,6 +27,15 @@ const nextConfig = {
       },
     ]
   },
+  async redirects() {
+    return [
+      {
+        source: "/background-remover",
+        destination: "/tools/background-remover",
+        permanent: true,
+      },
+    ]
+  },
   webpack: (config, { isServer }) => {
     // Suppress warnings about Node.js APIs in Edge Runtime for Supabase
     if (!isServer) {
