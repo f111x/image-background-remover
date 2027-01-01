@@ -27,6 +27,27 @@ export default function Page() {
         </div>
       </section>
       <BackgroundRemoverEditor page="background-remover" />
+      <section className="py-16 px-4 border-y bg-background">
+        <div className="container mx-auto max-w-5xl">
+          <div className="grid md:grid-cols-2 gap-10">
+            <div>
+              <h2 className="text-2xl md:text-3xl font-bold mb-4">What the export actually supports</h2>
+              <p className="text-muted-foreground mb-4">
+                Upload JPG, PNG, or WEBP files up to 10 MB. The current processing endpoint returns one transparent PNG for each request. There is no separate output-size limit: output size varies with the source dimensions, image content, and subject detail, so a result may range from a few hundred KB to several MB.
+              </p>
+              <p className="text-muted-foreground">
+                The editor currently processes one image per request, with no built-in multi-file batch queue. For an ecommerce catalogue, process each image separately: upload it, remove the background, inspect the transparent edges, download the PNG, reset the editor, and continue with the next product.
+              </p>
+            </div>
+            <div>
+              <h2 className="text-2xl md:text-3xl font-bold mb-4">For ecommerce and other real workflows</h2>
+              <p className="text-muted-foreground">
+                Use the transparent result for marketplace listings, catalogue cutouts, storefront preparation, and product comparison images. The same workflow can prepare portrait cutouts, logos, and social graphics.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
       <ToolContent
         title='How to remove background from an image'
         description='Remove image backgrounds automatically with AI. Upload JPG, PNG, or WEBP images and download transparent PNG files in seconds.'
