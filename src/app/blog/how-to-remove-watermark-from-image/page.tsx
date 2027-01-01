@@ -4,8 +4,8 @@ import { Layout } from "@/components/layout"
 import { Button } from "@/components/ui/button"
 import { toolFaqSchema } from "@/components/seo/tool-content"
 
-const pageTitle = 'How to Remove Watermark from Photo — Free Online | ImageTools'
-const pageDescription = 'Remove a watermark from a photo in 4 steps: upload it, mark the logo or text, let AI rebuild the background, download. Free online, no account needed.'
+const pageTitle = 'Remove Watermark from Photo Free Online | ImageTools'
+const pageDescription = 'Mark the watermark, logo or timestamp and AI rebuilds the background in seconds. Compare before and after, then download free — no account needed.'
 
 export const metadata: Metadata = {
   title: { absolute: pageTitle },
